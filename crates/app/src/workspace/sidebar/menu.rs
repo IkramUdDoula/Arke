@@ -84,6 +84,9 @@ const fn menu_glyph(action: &SidebarAction) -> Option<Icon> {
         A::WindowRestore => Icon::WinRestore,
         A::WindowClose => Icon::WinClose,
         A::OpenSettings => Icon::Settings,
+        A::AddApp => Icon::Plus,
+        A::OpenApp(_) => return None,
+        A::RemoveApp(_) => Icon::Close,
         A::SetSidebarPeek(_) => Icon::Sidebar,
         A::ToggleFollow(true) => Icon::Check,
         A::Layout(action) => return action.glyph(),
@@ -143,6 +146,7 @@ fn access_name(label: &str, action: &SidebarAction) -> Option<&'static str> {
         A::WindowRestore => "win_restore",
         A::WindowClose => "win_close",
         A::OpenSettings => "settings",
+        A::AddApp | A::OpenApp(_) | A::RemoveApp(_) => return None,
         A::MapDrive
         | A::RemoveRecent(_)
         | A::SetSidebarPeek(_)
@@ -198,6 +202,7 @@ const fn menu_group(action: &SidebarAction) -> u8 {
         | A::MoveToTiles(_)
         | A::RenamePlace(_)
         | A::RenameFavorite(_) => 1,
+        A::AddApp | A::RemoveApp(_) => 1,
         // The Recycle Bin row's own commands, a group of their own between opening and the
         // favorites' rows; a recent file's own row, after its properties (in another menu).
         A::EmptyRecycleBin | A::RestoreAllRecycled | A::RemoveRecent(_) => 13,
@@ -233,6 +238,7 @@ const fn menu_group(action: &SidebarAction) -> u8 {
         A::OpenCommandPalette | A::TabsToSide => 18,
         // Saving the tabs as a workspace, and the saved ones to open.
         A::SaveWorkspace | A::OpenWorkspace { .. } | A::MoreWorkspaces => 19,
+        A::OpenApp(_) => 17,
         A::Layout(action) => 20 + action.group(),
     }
 }

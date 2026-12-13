@@ -97,6 +97,7 @@ mod search_select;
 mod settings_reset;
 mod settings_search;
 mod side_menus;
+mod sidebar_apps;
 mod sidebar_keys;
 mod sidebar_sections;
 mod sidebar_tree;

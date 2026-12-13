@@ -49,6 +49,23 @@ type Secret = (OwnedObjectPath, Vec<u8>, Vec<u8>, String);
 /// it: not on the UI thread.
 pub struct SecretService;
 
+impl SecretService {
+    /// Reads the password for a particular mailbox and pair of servers.
+    pub fn mail_password(&self, id: &str, login: &str) -> Option<String> {
+        load(&format!("mail:{id}"), login).ok().flatten()
+    }
+
+    /// Stores a mailbox password in the desktop keyring.
+    pub fn save_mail_password(&self, id: &str, login: &str, password: &str) -> bool {
+        save(&format!("mail:{id}"), login, password).is_ok()
+    }
+
+    /// Removes a mailbox password from the desktop keyring.
+    pub fn forget_mail_password(&self, id: &str, login: &str) -> bool {
+        forget(&format!("mail:{id}"), login).is_ok()
+    }
+}
+
 impl SecretStore for SecretService {
     fn load(&self, url: &RemoteUrl) -> Option<String> {
         let user = url.user.as_deref()?;

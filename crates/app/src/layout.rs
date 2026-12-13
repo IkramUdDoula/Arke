@@ -101,6 +101,7 @@ pub(crate) enum Item {
     Shelf,
     ThisPc,
     Network,
+    Apps,
     /// The vertical tabs (with the tabs on top, the sidebar has none).
     Tabs,
 }
@@ -133,6 +134,7 @@ impl Region {
                 Item::Favorites,
                 Item::ThisPc,
                 Item::Network,
+                Item::Apps,
                 Item::Tabs,
             ],
         }
@@ -191,7 +193,7 @@ impl Area {
 
 impl Item {
     /// Every item.
-    pub(crate) const ALL: [Self; 24] = [
+    pub(crate) const ALL: [Self; 25] = [
         Self::Back,
         Self::Forward,
         Self::Refresh,
@@ -215,6 +217,7 @@ impl Item {
         Self::Shelf,
         Self::ThisPc,
         Self::Network,
+        Self::Apps,
         Self::Tabs,
     ];
 
@@ -244,6 +247,7 @@ impl Item {
             Self::Shelf => "shelf",
             Self::ThisPc => "this_pc",
             Self::Network => "network",
+            Self::Apps => "apps",
             Self::Tabs => "tabs",
         }
     }
@@ -268,6 +272,7 @@ impl Item {
             | Self::Shelf
             | Self::ThisPc
             | Self::Network
+            | Self::Apps
             | Self::Tabs => Region::Sidebar,
         }
     }
@@ -311,6 +316,7 @@ impl Item {
             Self::Shelf => t!("shelf.title"),
             Self::ThisPc => t!("sidebar.this_pc"),
             Self::Network => t!("sidebar.network"),
+            Self::Apps => t!("apps.title"),
             Self::Tabs => t!("sidebar.tabs"),
         }
     }
@@ -323,6 +329,7 @@ impl Item {
             Self::Shelf => SidebarSection::Shelf,
             Self::ThisPc => SidebarSection::ThisPc,
             Self::Network => SidebarSection::Network,
+            Self::Apps => SidebarSection::Apps,
             _ => return None,
         })
     }
@@ -335,6 +342,7 @@ impl Item {
             SidebarSection::Shelf => Self::Shelf,
             SidebarSection::ThisPc => Self::ThisPc,
             SidebarSection::Network => Self::Network,
+            SidebarSection::Apps => Self::Apps,
         }
     }
 
@@ -903,11 +911,11 @@ mod tests {
             ],
             ..Settings::default()
         };
-        // Home, Favorites and This PC weren't named: Home goes first (nothing before it), the
-        // others after the one before them in the built-in order.
+        // Existing sections retain their relative order. Apps follows Network even when the
+        // tabs have moved above it.
         assert_eq!(
             keys(&order(Region::Sidebar, &s)),
-            ["home", "favorites", "this_pc", "tabs", "network"]
+            ["home", "favorites", "this_pc", "tabs", "network", "apps"]
         );
         // The pane bar's two segments are one stored list, each ordered by its own keys.
         let s = Settings {

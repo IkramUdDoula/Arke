@@ -223,7 +223,7 @@ fn a_hidden_button_comes_back_from_show_hidden_items(cx: &mut TestAppContext) {
 
 /// Shift+Alt with Up on a section's heading moves the section among the ones shown: saved, the
 /// keyboard stays on the heading and a screen reader hears where it went. The tabs are a section
-/// too: moved above Network, Network is drawn below them.
+/// too: moved above Apps, Apps is drawn below them.
 #[gpui::test]
 fn shift_alt_moves_a_sidebar_section_and_says_where(cx: &mut TestAppContext) {
     let (ws, _view, cx) = open(cx);
@@ -248,10 +248,10 @@ fn shift_alt_moves_a_sidebar_section_and_says_where(cx: &mut TestAppContext) {
     settle(cx);
     assert_eq!(
         current(cx).sidebar_order,
-        ["home", "this_pc", "favorites", "network", "tabs"]
+        ["home", "this_pc", "favorites", "network", "apps", "tabs"]
     );
     assert_eq!(cursor(cx).as_deref(), Some("section-this-pc-header"));
-    assert!(told(cx, &crate::layout::moved_text(Item::ThisPc, 1, 5)));
+    assert!(told(cx, &crate::layout::moved_text(Item::ThisPc, 1, 6)));
     if drawn(cx, "pin-list-label") {
         assert!(bounds(cx, "this-pc-header").top() < bounds(cx, "pin-list-label").top());
     }
@@ -260,7 +260,7 @@ fn shift_alt_moves_a_sidebar_section_and_says_where(cx: &mut TestAppContext) {
     settle(cx);
     assert!(current(cx).sidebar_order.is_empty());
 
-    // The tabs move up past Network, which goes below them.
+    // The tabs move up past Apps, which goes below them.
     assert!(!drawn(cx, "sidebar-places-below"));
     cx.simulate_keystrokes("escape");
     settle(cx);
@@ -269,11 +269,11 @@ fn shift_alt_moves_a_sidebar_section_and_says_where(cx: &mut TestAppContext) {
     settle(cx);
     assert_eq!(
         current(cx).sidebar_order,
-        ["home", "favorites", "this_pc", "tabs", "network"]
+        ["home", "favorites", "this_pc", "network", "tabs", "apps"]
     );
-    assert!(told(cx, &crate::layout::moved_text(Item::Tabs, 3, 5)));
+    assert!(told(cx, &crate::layout::moved_text(Item::Tabs, 4, 6)));
     assert!(drawn(cx, "sidebar-places-below"));
-    assert!(bounds(cx, "network-header").top() > bounds(cx, "tabs-header").top());
+    assert!(bounds(cx, "apps-header").top() > bounds(cx, "tabs-header").top());
     // Right under the tabs, with the free room below it (#1091).
     let tabs = bounds(cx, "sidebar-tabs-frame");
     let below = bounds(cx, "sidebar-places-below");

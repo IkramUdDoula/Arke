@@ -20,6 +20,10 @@ path = "src/main.rs"
 
 [dependencies]
 arke-core.workspace = true
+arke-mail.workspace = true
+ammonia = "4.1.2"
+url = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
 arke-notes.workspace = true
 arke-platform.workspace = true
 arke-remote.workspace = true
@@ -58,6 +62,8 @@ arke-indexd.workspace = true
 # Arke is Windows-only for now; on other targets build.rs stops with a clear message instead of
 # these failing to build (#57).
 [target.'cfg(windows)'.dependencies]
+wry = { version = "=0.58.2", default-features = false, features = ["os-webview"] }
+webview2-com = "0.39"
 arke-indexd.workspace = true
 gpui_windows.workspace = true
 windows-core.workspace = true

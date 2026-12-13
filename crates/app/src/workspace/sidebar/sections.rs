@@ -219,6 +219,7 @@ pub(super) fn section_id(section: SidebarSection) -> (&'static str, SharedString
         SidebarSection::Favorites => ("pin-list-label", t!("sidebar.favorites")),
         SidebarSection::ThisPc => ("this-pc-header", t!("sidebar.this_pc")),
         SidebarSection::Network => ("network-header", t!("sidebar.network")),
+        SidebarSection::Apps => ("apps-header", t!("apps.title")),
         // The Shelf's row, not a heading; the name is what the menu of the empty space lists.
         SidebarSection::Shelf => ("shelf-row", t!("shelf.title")),
     };
@@ -233,6 +234,7 @@ const fn section_icon(section: SidebarSection) -> Icon {
         SidebarSection::Favorites => Icon::Pin,
         SidebarSection::ThisPc => Icon::Drive,
         SidebarSection::Network => Icon::Globe,
+        SidebarSection::Apps => Icon::ViewGrid,
         SidebarSection::Shelf => Icon::Shelf,
     }
 }
@@ -259,7 +261,11 @@ fn heading_row(section: SidebarSection, collapsed: bool) -> NavRow {
 /// where it can (R-2), then the menu of the sidebar's empty space, so a hidden section can be
 /// brought back from any heading (#465).
 pub(in crate::workspace) fn section_menu(section: SidebarSection, cx: &App) -> Vec<SidebarRow> {
-    item_menu(Item::of_section(section), cx)
+    let mut items = item_menu(Item::of_section(section), cx);
+    if section == SidebarSection::Apps {
+        items.insert(0, row(t!("apps.add"), SidebarAction::AddApp));
+    }
+    items
 }
 
 /// [`section_menu`] for any of the sidebar's sections, the tabs too.

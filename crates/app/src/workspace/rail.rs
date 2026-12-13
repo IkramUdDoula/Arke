@@ -514,6 +514,7 @@ impl Sidebar {
         if props.settings_open
             || props.whats_new_open
             || props.welcome_open
+            || props.active_app.is_some()
             || ((props.recycle_open || props.home_open) && !can_back)
         {
             // With Settings open, or a page with nothing before it, back closes
@@ -530,6 +531,10 @@ impl Sidebar {
                     // (What's new, Settings) comes back and stays.
                     if this.welcome_open() {
                         this.close_welcome(window, cx);
+                        return;
+                    }
+                    if this.active_app().is_some() {
+                        this.close_app(window, cx);
                         return;
                     }
                     this.close_settings(&super::settings_panel::CloseSettings, window, cx);

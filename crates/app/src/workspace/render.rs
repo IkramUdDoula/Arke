@@ -33,7 +33,13 @@ impl Render for Workspace {
         self.drop_stale_menu();
         // Tooltips stay hidden under a menu and while the layout editor is open (its layer
         // takes the pointer, so a tooltip shown as it opened would never go).
-        note_menu_open(window, self.menu.is_some() || self.edit.is_some());
+        note_menu_open(
+            window,
+            self.menu.is_some()
+                || self.edit.is_some()
+                || self.palette.open.is_some()
+                || self.palette.closing.is_some(),
+        );
         let sidebar_menu = self.render_sidebar_menu(window, cx);
         // After the menu: one that just closed gives the keyboard back to the sidebar this frame,
         // which has to hold it now, or nothing does (#795).
@@ -65,6 +71,7 @@ impl Render for Workspace {
         self.sync_history_pages(cx);
         self.whats_new_follow_navigation(cx);
         self.welcome_follow_navigation(cx);
+        self.apps_follow_navigation(cx);
         // Once the pages followed the navigation: what the tab shows now is settled.
         self.keys_follow_content(window, cx);
         Self::whats_new_on_startup(window, cx);
@@ -197,6 +204,10 @@ impl Render for Workspace {
             // Back and forward on a page, as the mouse buttons there: the pane steps through its
             // history, pages included.
             .on_action(cx.listener(|this, a: &crate::explorer::GoBack, window, cx| {
+                if this.shown_app().is_some() {
+                    this.close_app(window, cx);
+                    return;
+                }
                 let view = this.active_view().clone();
                 view.update(cx, |e, cx| e.go_back(a, window, cx));
             }))
@@ -382,7 +393,9 @@ impl Workspace {
                 None => match self.render_home_page(window, cx) {
                     Some(page) => page,
                     None => {
-                        if let Some(page) = self.render_whats_new_page(window, cx) {
+                        if let Some(page) = self.render_app(window, cx) {
+                            page
+                        } else if let Some(page) = self.render_whats_new_page(window, cx) {
                             page
                         } else if let Some(page) = self.render_welcome_page(window, cx) {
                             page

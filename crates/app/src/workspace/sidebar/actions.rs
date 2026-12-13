@@ -304,6 +304,9 @@ impl Workspace {
             SidebarAction::OpenSettings => {
                 self.open_settings(&super::super::OpenSettings, window, cx);
             }
+            SidebarAction::OpenApp(id) => self.open_app(id, window, cx),
+            SidebarAction::AddApp => self.add_app(window, cx),
+            SidebarAction::RemoveApp(id) => self.remove_app(id, cx),
         }
         cx.notify();
     }

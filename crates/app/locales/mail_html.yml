@@ -1,0 +1,13 @@
+_version: 2
+
+mail.html_unavailable:
+  en: "HTML preview is unavailable. You can still read this email as plain text."
+  zh-TW: "無法預覽 HTML。你仍可以純文字閱讀這封郵件。"
+  zh-CN: "无法预览 HTML。你仍可以纯文本阅读这封邮件。"
+  de: "Die HTML-Vorschau ist nicht verfügbar. Sie können diese E-Mail als Nur-Text lesen."
+  es: "La vista previa de HTML no está disponible. Puedes leer este correo como texto sin formato."
+  pt-BR: "A visualização em HTML não está disponível. Você pode ler este e-mail como texto simples."
+  ja: "HTML プレビューを表示できません。このメールはプレーンテキストで読むことができます。"
+  ru: "Предпросмотр HTML недоступен. Письмо можно прочитать в виде обычного текста."
+  fr: "L’aperçu HTML est indisponible. Vous pouvez lire cet e-mail en texte brut."
+  ko: "HTML 미리 보기를 사용할 수 없습니다. 이 이메일을 일반 텍스트로 읽을 수 있습니다."

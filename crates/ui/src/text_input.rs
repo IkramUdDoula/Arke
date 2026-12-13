@@ -1,5 +1,4 @@
-//! Single-line text input with IME composition (Zhuyin, Cangjie, etc.) and candidate window
-//! positioning.
+//! Text input with IME composition (Zhuyin, Cangjie, etc.) and candidate window positioning.
 //!
 //! Adapted from GPUI's `examples/input.rs` (gpui-pre 0.3.11 / zed@f816e1f). Original license:
 //! Apache License 2.0, Copyright Zed Industries, Inc. Full text in `THIRD_PARTY_LICENSES.md`
@@ -27,6 +26,8 @@ use unicode_segmentation::UnicodeSegmentation;
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
 use crate::theme::{self, UiFont as _};
+
+mod multiline;
 
 actions!(
     text_input,
@@ -143,8 +144,8 @@ pub enum InputEvent {
     clippy::struct_excessive_bools,
     reason = "independent facts about one field: masked, being selected, a tab stop"
 )]
-/// A one-line text box: typing, selection, undo, IME composition, an edit menu on right-click
-/// and an optional masked (password) mode.
+/// A text box with selection, undo, IME composition, and an edit menu on right-click. Single-line
+/// by default, with optional masking or line wrapping.
 pub struct TextInput {
     focus_handle: FocusHandle,
     content: SharedString,
@@ -179,6 +180,7 @@ pub struct TextInput {
     /// The most UTF-16 units the text may hold ([`Self::set_max_len`]); typing or pasting past it
     /// keeps what fits, as a Windows edit box does.
     max_len: Option<usize>,
+    multiline: Option<multiline::State>,
 }
 
 /// Steps kept for Undo.
@@ -294,7 +296,17 @@ impl TextInput {
             menu: None,
             activation: None,
             max_len: None,
+            multiline: None,
         }
+    }
+
+    /// Accept line breaks and wrap text within the height of the field's parent.
+    #[must_use]
+    pub fn multiline(mut self) -> Self {
+        if !self.masked {
+            self.multiline = Some(multiline::State::default());
+        }
+        self
     }
 
     /// Caps what typing and pasting can make the text: at most `units` UTF-16 units. Text set
@@ -307,6 +319,9 @@ impl TextInput {
     /// off the clipboard).
     pub fn set_masked(&mut self, masked: bool, cx: &mut Context<Self>) {
         self.masked = masked;
+        if masked {
+            self.multiline = None;
+        }
         cx.notify();
     }
 
@@ -361,7 +376,7 @@ impl TextInput {
 
     /// Replaces the text and puts the caret at its end. Reports no [`InputEvent::Changed`].
     pub fn set_text(&mut self, text: impl Into<SharedString>, cx: &mut Context<Self>) {
-        self.content = text.into();
+        self.content = self.normalize_text(text.into());
         self.selected_range = self.content.len()..self.content.len();
         self.selection_reversed = false;
         self.marked_range = None;
@@ -376,7 +391,7 @@ impl TextInput {
     /// written into the box): one Undo step takes it back to what was there. Like `set_text`, it
     /// fires no `Changed` and puts the caret at the end.
     pub fn replace_text(&mut self, text: impl Into<SharedString>, cx: &mut Context<Self>) {
-        let text = text.into();
+        let text = self.normalize_text(text.into());
         if text == self.content && self.marked_range.is_none() {
             self.selected_range = text.len()..text.len();
             self.selection_reversed = false;
@@ -391,6 +406,14 @@ impl TextInput {
         self.step = None;
         self.menu = None;
         cx.notify();
+    }
+
+    fn normalize_text(&self, text: SharedString) -> SharedString {
+        if self.multiline.is_some() && text.contains('\r') {
+            multiline::normalize(&text).into()
+        } else {
+            text
+        }
     }
 
     /// Tests: where the text was last drawn, to click in it. Kept: a screen reader isn't given
@@ -479,11 +502,11 @@ impl TextInput {
     }
 
     fn select_home(&mut self, _: &SelectHome, window: &mut Window, cx: &mut Context<Self>) {
-        self.select_to(0, window, cx);
+        self.select_to(self.line_edge(false), window, cx);
     }
 
     fn select_end(&mut self, _: &SelectEnd, window: &mut Window, cx: &mut Context<Self>) {
-        self.select_to(self.content.len(), window, cx);
+        self.select_to(self.line_edge(true), window, cx);
     }
 
     /// Ctrl+Backspace: erases back to the start of the word (a selection is erased instead).
@@ -526,11 +549,25 @@ impl TextInput {
     }
 
     fn home(&mut self, _: &Home, window: &mut Window, cx: &mut Context<Self>) {
-        self.move_to(0, window, cx);
+        self.move_to(self.line_edge(false), window, cx);
     }
 
     fn end(&mut self, _: &End, window: &mut Window, cx: &mut Context<Self>) {
-        self.move_to(self.content.len(), window, cx);
+        self.move_to(self.line_edge(true), window, cx);
+    }
+
+    fn line_edge(&self, end: bool) -> usize {
+        if self.multiline.is_none() {
+            return if end { self.content.len() } else { 0 };
+        }
+        let at = self.cursor_offset();
+        if end {
+            self.content[at..]
+                .find('\n')
+                .map_or(self.content.len(), |pos| at + pos)
+        } else {
+            self.content[..at].rfind('\n').map_or(0, |pos| pos + 1)
+        }
     }
 
     fn backspace(&mut self, _: &Backspace, window: &mut Window, cx: &mut Context<Self>) {
@@ -566,35 +603,45 @@ impl TextInput {
             }
             return;
         }
-        cx.emit(InputEvent::Confirm);
+        if self.multiline.is_some() {
+            self.step = None;
+            self.replace_text_in_range(None, "\n", window, cx);
+            self.step = None;
+        } else {
+            cx.emit(InputEvent::Confirm);
+        }
     }
 
     /// Shift+F10 or the menu key: the edit menu under the caret, its first usable row chosen.
     fn open_menu_from_keyboard(&mut self, _: &OpenMenu, _: &mut Window, cx: &mut Context<Self>) {
-        let position = match (self.last_bounds, self.last_layout.as_ref()) {
-            (Some(bounds), Some(line)) => {
-                let cursor = self.display_offset(self.cursor_offset());
-                let x = caret_x(line, cursor, self.caret_side());
-                point(bounds.left() + x - self.scroll_x, bounds.bottom())
+        let position = if let Some(layout) = self.multiline_layout() {
+            layout.caret_bounds(self.cursor_offset()).bottom_left()
+        } else {
+            match (self.last_bounds, self.last_layout.as_ref()) {
+                (Some(bounds), Some(line)) => {
+                    let cursor = self.display_offset(self.cursor_offset());
+                    let x = caret_x(line, cursor, self.caret_side());
+                    point(bounds.left() + x - self.scroll_x, bounds.bottom())
+                }
+                (Some(bounds), None) => bounds.bottom_left(),
+                _ => point(px(0.), px(0.)),
             }
-            (Some(bounds), None) => bounds.bottom_left(),
-            _ => point(px(0.), px(0.)),
         };
         self.show_menu(position, cx);
         self.move_in_menu(true, cx);
     }
 
-    fn menu_up(&mut self, _: &MenuUp, _: &mut Window, cx: &mut Context<Self>) {
+    fn menu_up(&mut self, _: &MenuUp, window: &mut Window, cx: &mut Context<Self>) {
         if self.menu.is_none() {
-            cx.propagate();
+            self.move_vertically(false, false, window, cx);
             return;
         }
         self.move_in_menu(false, cx);
     }
 
-    fn menu_down(&mut self, _: &MenuDown, _: &mut Window, cx: &mut Context<Self>) {
+    fn menu_down(&mut self, _: &MenuDown, window: &mut Window, cx: &mut Context<Self>) {
         if self.menu.is_none() {
-            cx.propagate();
+            self.move_vertically(true, false, window, cx);
             return;
         }
         self.move_in_menu(true, cx);
@@ -833,7 +880,12 @@ impl TextInput {
             // A paste is a step of its own: it doesn't join the word typed before it, and what is
             // typed after it doesn't join the paste.
             self.step = None;
-            self.replace_text_in_range(None, &text.replace(['\r', '\n'], " "), window, cx);
+            let text = if self.multiline.is_some() {
+                multiline::normalize(&text)
+            } else {
+                text.replace(['\r', '\n'], " ")
+            };
+            self.replace_text_in_range(None, &text, window, cx);
             self.step = None;
         }
     }
@@ -878,6 +930,10 @@ impl TextInput {
         let start = (0, CaretSide::default());
         if self.content.is_empty() {
             return start;
+        }
+        if let Some(layout) = self.multiline_layout() {
+            let offset = self.content.floor_char_boundary(layout.index_at(position));
+            return (offset, CaretSide::default());
         }
         let (Some(bounds), Some(line)) = (self.last_bounds.as_ref(), self.last_layout.as_ref())
         else {
@@ -1155,6 +1211,10 @@ impl EntityInputHandler for TextInput {
         _window: &mut Window,
         _cx: &mut Context<Self>,
     ) -> Option<Bounds<Pixels>> {
+        if let Some(layout) = self.multiline_layout() {
+            let range = self.range_from_utf16(&range_utf16);
+            return Some(layout.caret_bounds(range.start));
+        }
         // An empty box shows its placeholder, so the laid out text isn't the content: the caret
         // is at the start. An input method asks before the first character (composition starts),
         // and without an answer Windows puts its candidate window in a corner of the screen
@@ -1202,6 +1262,9 @@ impl EntityInputHandler for TextInput {
         _window: &mut Window,
         _cx: &mut Context<Self>,
     ) -> Option<usize> {
+        if let Some(layout) = self.multiline_layout() {
+            return Some(self.offset_to_utf16(layout.index_at(point)));
+        }
         let line_point = self.last_bounds?.localize(&point)?;
         let last_layout = self.last_layout.as_ref()?;
         if last_layout.text != self.content {
@@ -2030,6 +2093,8 @@ impl Render for TextInput {
             .id("text-input")
             .role(if self.masked {
                 gpui::Role::PasswordInput
+            } else if self.multiline.is_some() {
+                gpui::Role::MultilineTextInput
             } else {
                 gpui::Role::TextInput
             })
@@ -2074,7 +2139,14 @@ impl Render for TextInput {
             .on_mouse_up(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_up_out(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_move(cx.listener(Self::on_mouse_move))
-            .child(TextElement { input: cx.entity() })
+            .when(self.multiline.is_none(), |d| {
+                d.child(TextElement { input: cx.entity() })
+            })
+            .when(self.multiline.is_some(), |d| {
+                d.child(multiline::Element { input: cx.entity() })
+                    .on_scroll(cx.listener(Self::scroll_multiline))
+                    .on_key_down(cx.listener(Self::multiline_keys))
+            })
             .children(menu)
     }
 }

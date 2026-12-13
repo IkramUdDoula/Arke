@@ -49,10 +49,10 @@ pub(crate) enum PinSlot {
     List(usize),
 }
 
-/// A sidebar section. Favorites, This PC and Network collapse to their heading; Home (its row)
-/// never collapses, nor do the tabs. Home, Favorites, the Shelf, This PC and Network can be hidden
-/// (#323); the tiles belong to Favorites. The Shelf hides but doesn't collapse here: its own row
-/// opens and closes its items.
+/// A sidebar section. Favorites, This PC, Network and Apps collapse to their heading; Home (its
+/// row) never collapses, nor do the tabs. Home, Favorites, the Shelf, This PC, Network and Apps can
+/// be hidden (#323); the tiles belong to Favorites. The Shelf hides but doesn't collapse here: its
+/// own row opens and closes its items.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum SidebarSection {
@@ -60,6 +60,7 @@ pub(crate) enum SidebarSection {
     Favorites,
     ThisPc,
     Network,
+    Apps,
     /// Added in 0.11; 0.10 skips the name (`known_sections`) and shows the Shelf.
     Shelf,
 }
@@ -900,6 +901,10 @@ pub(crate) struct Settings {
     /// Saved SFTP and WebDAV locations (sidebar Network section). Never holds a password: those
     /// stay in Windows Credential Manager.
     pub(crate) remote_places: Vec<RemotePlace>,
+    /// Locally chosen applications. Opened only on an explicit sidebar action.
+    pub(crate) sidebar_apps: Vec<PathBuf>,
+    /// Server settings only. Credentials live in the operating system's secret store.
+    pub(crate) mail_accounts: Vec<arke_mail::Account>,
     /// Origins (`http://user@host:port`) the user allowed to sign in over plain http, where the
     /// password crosses the network unencrypted. Per location and per user, never per network.
     pub(crate) insecure_http: Vec<String>,
@@ -1213,6 +1218,8 @@ impl Default for Settings {
             net_places: Vec::new(),
             net_places_removed: Vec::new(),
             remote_places: Vec::new(),
+            sidebar_apps: Vec::new(),
+            mail_accounts: Vec::new(),
             insecure_http: Vec::new(),
             place_names: crate::place_names::Names::new(),
             favorite_names: crate::place_names::Names::new(),
@@ -2275,6 +2282,8 @@ impl Settings {
         out.recent.clear();
         out.redirection_guard_by_policy = false;
         out.taskbar_pins_id = None;
+        out.sidebar_apps.clear();
+        out.mail_accounts.clear();
         out
     }
 
@@ -2286,6 +2295,9 @@ impl Settings {
         from.recent.clone_from(&self.recent);
         from.redirection_guard_by_policy = self.redirection_guard_by_policy;
         from.taskbar_pins_id.clone_from(&self.taskbar_pins_id);
+        // Account endpoints and launchers are local choices, never supplied by a backup.
+        from.sidebar_apps.clone_from(&self.sidebar_apps);
+        from.mail_accounts.clone_from(&self.mail_accounts);
         from
     }
 }

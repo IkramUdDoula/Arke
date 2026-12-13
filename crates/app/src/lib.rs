@@ -60,6 +60,7 @@ use arke_ui::{
 mod api;
 mod api_host;
 mod app_windows;
+mod apps;
 mod archive_password;
 mod assets;
 mod bench;
@@ -93,6 +94,7 @@ mod layout;
 #[cfg(windows)]
 mod legacy_tools;
 mod localized;
+mod mail;
 mod media;
 mod media_budget;
 mod menu_order;
@@ -587,6 +589,7 @@ fn app_main(mut args: Args) {
         }
         // Global search: index only when enabled; not during benchmarks.
         if bench.is_none() {
+            mail::init(cx);
             global_search::GlobalSearch::init(
                 Arc::clone(&services.fs),
                 Arc::clone(&services.shell),

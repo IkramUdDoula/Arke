@@ -27,6 +27,7 @@ use crate::redraw::Stores;
 use crate::settings::{SettingsStore, TabLayout};
 use crate::theme::{self, UiFont as _};
 
+mod apps;
 mod arrange;
 mod dialogs;
 mod drag_watch;
@@ -81,7 +82,6 @@ pub(crate) use sidebar::{
 };
 pub(crate) use tabmove::MovedTab;
 // Tests check that tooltips stay hidden while a menu is open.
-#[cfg(test)]
 pub(crate) use tooltips::tooltips_hidden;
 pub(crate) use tooltips::{Tooltip, TooltipBelowExt, tooltip};
 
@@ -181,6 +181,12 @@ pub(crate) fn bind_keys(cx: &mut App) {
             KeyBinding::new("ctrl-k", crate::explorer::FocusComputerSearch, page),
         ]);
     }
+    // Mail owns its text editing shortcuts. Folder commands must not discard a draft.
+    cx.bind_keys([KeyBinding::new(
+        "alt-left",
+        crate::explorer::GoBack,
+        Some("MailPage"),
+    )]);
 }
 
 struct Pane {

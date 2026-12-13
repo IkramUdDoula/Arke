@@ -26,6 +26,9 @@
 //! nothing or fail as unsupported, so the app builds there. Linux's port (`linux.rs`) replaces
 //! them one by one and passes on the rest.
 
+#[cfg(windows)]
+pub(crate) mod mail_html;
+
 // Read in the menu host (`shell_host.rs`), which only Windows has.
 #[cfg(windows)]
 pub(crate) mod context_menu;

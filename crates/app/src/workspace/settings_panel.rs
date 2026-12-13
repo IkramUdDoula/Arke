@@ -256,12 +256,23 @@ pub(crate) struct SettingsPanel {
 pub(super) enum Browse {
     BackgroundImage,
     OpenWithProgram,
+    SidebarApp,
     ImportSettings,
 }
 
 impl Browse {
     fn request(self, s: &Settings, downloads: Option<PathBuf>) -> crate::shell::PickRequest {
         let (title, filter_name, patterns, folder) = match self {
+            Self::SidebarApp => (
+                t!("apps.add"),
+                t!("openwith.filter"),
+                if cfg!(windows) {
+                    "*.exe;*.lnk"
+                } else {
+                    "*.desktop;*.AppImage"
+                },
+                None,
+            ),
             Self::BackgroundImage => (
                 t!("settings.background_pick_title"),
                 t!("settings.filter_images"),
@@ -505,6 +516,7 @@ impl Workspace {
 
     fn picked(&self, what: Browse, path: PathBuf, cx: &mut Context<Self>) {
         match what {
+            Browse::SidebarApp => self.pin_app(path, cx),
             Browse::BackgroundImage => set(cx, |s| s.background_image = Some(path)),
             Browse::OpenWithProgram => set(cx, |s| {
                 if !s.open_with_extra.contains(&path) {

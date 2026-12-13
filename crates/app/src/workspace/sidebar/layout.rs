@@ -7,24 +7,25 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use gpui::{
-    AnyElement, App, Context, Div, MouseButton, MouseDownEvent, MouseMoveEvent, Pixels,
+    AnyElement, App, ClickEvent, Context, Div, MouseButton, MouseDownEvent, MouseMoveEvent, Pixels,
     ScrollHandle, SharedString, Stateful, div, prelude::*, px,
 };
 use rust_i18n::t;
 
-use super::Sidebar;
 use super::sections::{section_id, section_label, section_rule};
 use super::tabs::tab_layout_button;
+use super::{Sidebar, SidebarAction, SidebarEvent};
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
+use crate::components::{IconButton, IconButtonSize};
 use crate::explorer::drop_policy::Target as DropTarget;
 use crate::layout::Item;
 use crate::settings::{SettingsStore, SidebarSection};
 use crate::splitter::{DragEnd, Splitter};
 use crate::theme;
-use crate::workspace::Workspace;
-use crate::workspace::sidebar_keys::NavRow;
+use crate::workspace::sidebar_keys::{NavRow, RowMenu};
 use crate::workspace::tabdrag::PlaceRow;
+use crate::workspace::{TooltipBelowExt as _, Workspace};
 
 /// How much more readily the tab list shrinks than the places above it when the sidebar runs out
 /// of room (flex shrink factors): it gives way to its minimum before the places shrink.
@@ -251,6 +252,8 @@ impl Sidebar {
         let this_pc_hidden = settings.is_hidden(SidebarSection::ThisPc);
         let network_collapsed = settings.is_collapsed(SidebarSection::Network);
         let network_hidden = settings.is_hidden(SidebarSection::Network);
+        let apps_collapsed = settings.is_collapsed(SidebarSection::Apps);
+        let apps_hidden = settings.is_hidden(SidebarSection::Apps);
         let shelf_hidden = settings.is_hidden(SidebarSection::Shelf);
         let favorites_hidden = settings.is_hidden(SidebarSection::Favorites);
         // While the layout editor is open, a hidden section keeps its place, faded.
@@ -339,6 +342,13 @@ impl Sidebar {
                         items.push(hidden_section_row(Item::Network));
                     }
                 }
+                Item::Apps => {
+                    if !apps_hidden {
+                        self.render_apps(apps_collapsed, rule, &mut items, cx);
+                    } else if editing {
+                        items.push(hidden_section_row(Item::Apps));
+                    }
+                }
                 _ => {}
             }
         }
@@ -370,6 +380,125 @@ impl Sidebar {
                 .collect();
         }
         items
+    }
+
+    /// Apps: the installed app shortcuts and the section's add button.
+    fn render_apps(
+        &self,
+        collapsed: bool,
+        rule: bool,
+        out: &mut Vec<AnyElement>,
+        cx: &mut Context<Self>,
+    ) {
+        if rule {
+            out.push(section_rule(section_id(SidebarSection::Apps).0));
+        }
+        let add = IconButton::new("add-app", Icon::Plus, t!("apps.add").into_owned())
+            .size(IconButtonSize::Compact)
+            .icon_color(theme::text_subtle())
+            .into_div()
+            .debug_selector(|| "add-app".to_owned())
+            .on_click(cx.listener(|_, _: &ClickEvent, _, cx| {
+                cx.emit(SidebarEvent::Action(SidebarAction::AddApp));
+            }))
+            .tooltip_below(t!("apps.add"));
+        out.push(
+            self.section_header(
+                SidebarSection::Apps,
+                collapsed,
+                vec![add.into_any_element()],
+                cx,
+            )
+            .into_any_element(),
+        );
+        if collapsed {
+            return;
+        }
+        let start = out.len();
+        let entries = crate::apps::entries(cx);
+        for (ix, entry) in entries.into_iter().enumerate() {
+            let id = entry.id;
+            let active = self.props.active_app.as_ref() == Some(&id);
+            let removable = matches!(&id, crate::apps::AppId::External(_));
+            let label: SharedString = entry.label.into();
+            let key = SharedString::from(format!("app-row-{ix}"));
+            let app_row = div()
+                .id(key.clone())
+                .a11y_button(label.clone())
+                .debug_selector(move || format!("app-row-{ix}"))
+                .when(active, |d| d.aria_selected(true))
+                .h(theme::h_row_side())
+                .flex()
+                .flex_none()
+                .items_center()
+                .gap(theme::s_8())
+                .px(theme::s_8())
+                .rounded(theme::r_8())
+                .cursor_pointer()
+                .when(active, |d| d.bg(theme::selection()))
+                .when(!active, |d| d.hover(|s| s.bg(theme::wash())))
+                .child(crate::assets::tinted(
+                    entry.icon,
+                    theme::icon(),
+                    theme::text_muted(),
+                ))
+                .child(div().flex_1().min_w_0().truncate().child(label));
+            let app_row = if removable {
+                let menu_id = id.clone();
+                app_row.on_mouse_down(
+                    MouseButton::Right,
+                    cx.listener(move |_, e: &MouseDownEvent, _, cx| {
+                        cx.stop_propagation();
+                        cx.emit(SidebarEvent::OpenMenu {
+                            position: e.position,
+                            items: vec![super::row(
+                                t!("apps.remove"),
+                                SidebarAction::RemoveApp(menu_id.clone()),
+                            )],
+                        });
+                    }),
+                )
+            } else {
+                app_row
+            };
+            let open_id = id.clone();
+            let app_row = app_row.on_click(cx.listener(move |_, _: &ClickEvent, _, cx| {
+                cx.emit(SidebarEvent::Action(SidebarAction::OpenApp(
+                    open_id.clone(),
+                )));
+            }));
+            let open_id = id;
+            let menu = removable.then(|| -> RowMenu {
+                let menu_id = open_id.clone();
+                Rc::new(move |_, _| {
+                    vec![super::row(
+                        t!("apps.remove"),
+                        SidebarAction::RemoveApp(menu_id.clone()),
+                    )]
+                })
+            });
+            out.push(
+                self.nav_row(
+                    app_row,
+                    key,
+                    active,
+                    move || NavRow {
+                        depth: 1,
+                        expanded: None,
+                        open: Rc::new(move |this, window, cx| {
+                            this.open_app(open_id.clone(), window, cx);
+                        }),
+                        expand: None,
+                        menu,
+                        pin: None,
+                        section: None,
+                    },
+                    self.workspace.clone(),
+                )
+                .into_any_element(),
+            );
+        }
+        self.drop_in(SidebarSection::Apps, out, start);
     }
 
     /// The tabs' heading: its title and the saved workspace's name, New tab, the workspaces and

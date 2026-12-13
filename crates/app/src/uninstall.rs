@@ -7,7 +7,7 @@
 //! 3. Hand folders back to File Explorer (`platform/windows/folder_handler.rs`); a kept settings
 //!    file gets "Open folders in Arke" turned off.
 //! 4. Delete the Start menu and "Start with Windows" shortcuts.
-//! 5. Delete saved SFTP/WebDAV passwords (Credential Manager, `Arke:<host>`).
+//! 5. Delete saved SFTP, WebDAV and email passwords (Credential Manager, `Arke:*`).
 //! 6. Clear the taskbar jump list.
 //! 7. Delete `%LOCALAPPDATA%\Arke` (index, log, downloaded updates) and, unless settings are
 //!    kept, `%APPDATA%\Arke` (settings, workspaces, trusted host keys).

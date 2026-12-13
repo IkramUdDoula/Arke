@@ -61,6 +61,9 @@ If Arke is useful to you, a ⭐ on GitHub helps other people find it.
 
 ## Features
 
+- **[Sidebar apps](docs/apps.md)**: pin installed programs and shortcuts, or open Email in its own
+  tab to read and compose mail using IMAP and SMTP over TLS.
+
 <table>
   <tr>
     <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/layout-editor-dark.webp"><img src=".github/assets/layout-editor.webp" alt="Dragging the Delete button from the toolbar into the layout editor's bin"></picture><br><b>Layout editor</b><br>Drag the toolbar's buttons and the sidebar's sections right on the window, and hide what you don't use.</td>

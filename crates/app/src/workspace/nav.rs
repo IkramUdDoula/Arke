@@ -199,6 +199,10 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if back && self.shown_app().is_some() && !Self::across_tabs(cx) {
+            self.close_app(window, cx);
+            return;
+        }
         if Self::across_tabs(cx) {
             self.step_timeline(back, window, cx);
             return;

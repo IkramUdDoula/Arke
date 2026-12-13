@@ -1,5 +1,5 @@
-//! GPUI tests for the sidebar's sections (`workspace/sidebar.rs`): Favorites, This PC and Network
-//! each collapse to their heading and expand again with a click (remembered in the
+//! GPUI tests for the sidebar's sections (`workspace/sidebar.rs`): Favorites, This PC, Network and
+//! Apps each collapse to their heading and expand again with a click (remembered in the
 //! settings), Favorites' heading comes before its tiles (#648), a drop on a collapsed heading still
 //! lands, and a shadow under the Home row shows
 //! while the places are scrolled. Home, Favorites and This PC hide and come back from the
@@ -226,6 +226,42 @@ fn network_collapses_to_its_heading(cx: &mut TestAppContext) {
     click(cx, at);
     assert!(!collapsed(cx, SidebarSection::Network));
     assert!(drawn(cx, &share));
+}
+
+/// Apps collapses to its heading while keeping the add button available.
+#[gpui::test]
+fn apps_collapse_to_their_heading(cx: &mut TestAppContext) {
+    let (_ws, cx) = window(cx);
+    assert!(drawn(cx, "app-row-0"), "the built-in app is listed");
+    assert!(drawn(cx, "add-app"));
+    let at = bounds(cx, "apps-header").center();
+    click(cx, at);
+    assert!(collapsed(cx, SidebarSection::Apps));
+    assert!(!drawn(cx, "app-row-0"));
+    assert!(drawn(cx, "apps-header"));
+    assert!(drawn(cx, "add-app"));
+    let at = bounds(cx, "apps-header").center();
+    click(cx, at);
+    assert!(!collapsed(cx, SidebarSection::Apps));
+    assert!(drawn(cx, "app-row-0"));
+}
+
+/// Apps can be hidden from their own menu and restored from the sidebar's empty-space menu.
+#[gpui::test]
+fn apps_hide_and_come_back(cx: &mut TestAppContext) {
+    let (ws, cx) = window(cx);
+    let hide = hide_label("apps.title");
+    let apps = t!("apps.title").into_owned();
+    let at = bounds(cx, "apps-header").center();
+    right_click(cx, at);
+    pick(&ws, cx, &hide);
+    assert_eq!(current(cx).hidden_sections, vec![SidebarSection::Apps]);
+    assert!(!drawn(cx, "apps-header"));
+    assert!(!drawn(cx, "app-row-0"));
+    show_again(&ws, cx, "tab-list-end", &apps);
+    assert!(current(cx).hidden_sections.is_empty());
+    assert!(drawn(cx, "apps-header"));
+    assert!(drawn(cx, "app-row-0"));
 }
 
 /// Every section's state is kept on its own, This PC's included.
@@ -719,8 +755,8 @@ fn the_headings_open_the_sections_menu_with_the_tabs_on_top(cx: &mut TestAppCont
     let hide = hide_label("sidebar.network");
     let at = bounds(cx, "network-header").center();
     right_click(cx, at);
-    // The last of the sections without the tabs: it only moves up.
-    assert_eq!(menu(&ws, cx), Some(heading_menu(&hide, true, false)));
+    // Apps follows Network even when the tabs are on top.
+    assert_eq!(menu(&ws, cx), Some(heading_menu(&hide, true, true)));
     pick(&ws, cx, &hide);
     assert_eq!(current(cx).hidden_sections, vec![SidebarSection::Network]);
     assert!(!drawn(cx, "network-header"));

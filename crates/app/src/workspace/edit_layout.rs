@@ -88,6 +88,7 @@ pub(in crate::workspace) const fn item_icon(item: Item) -> Icon {
         Item::Shelf => Icon::Shelf,
         Item::ThisPc => Icon::Drive,
         Item::Network => Icon::NetDrive,
+        Item::Apps => Icon::ViewGrid,
         Item::Tabs => Icon::TabsSide,
     }
 }
@@ -1778,7 +1779,7 @@ impl Workspace {
         };
         // What's new, whose card offers the editor, has no pane bar to arrange: over a folder's
         // tab instead, when there is one.
-        if self.whats_new_open()
+        if (self.whats_new_open() || self.shown_app().is_some())
             && let Some(folder) = self.tabs.iter().position(|tab| {
                 self.page_title(tab.panes[tab.active_pane].view.entity_id())
                     .is_none()

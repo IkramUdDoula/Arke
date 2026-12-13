@@ -1,0 +1,443 @@
+_version: 2
+# Gmail-like message list, folder names, and message actions.
+
+mailbox.starred:
+  en: Starred
+  zh-TW: 已加星號
+  zh-CN: 已加星标
+  de: Markiert
+  es: Destacados
+  pt-BR: Com estrela
+  ja: スター付き
+  ru: Помеченные
+  fr: Suivis
+  ko: 별표 표시
+mailbox.sent:
+  en: Sent
+  zh-TW: 已寄出
+  zh-CN: 已发送
+  de: Gesendet
+  es: Enviados
+  pt-BR: Enviados
+  ja: 送信済み
+  ru: Отправленные
+  fr: Envoyés
+  ko: 보낸편지함
+mailbox.all:
+  en: All mail
+  zh-TW: 所有郵件
+  zh-CN: 所有邮件
+  de: Alle Nachrichten
+  es: Todos los correos
+  pt-BR: Todos os e-mails
+  ja: すべてのメール
+  ru: Вся почта
+  fr: Tous les messages
+  ko: 전체보관함
+mailbox.trash:
+  en: Trash
+  zh-TW: 垃圾桶
+  zh-CN: 垃圾桶
+  de: Papierkorb
+  es: Papelera
+  pt-BR: Lixeira
+  ja: ゴミ箱
+  ru: Корзина
+  fr: Corbeille
+  ko: 휴지통
+mailbox.unread:
+  en: Unread
+  zh-TW: 未讀
+  zh-CN: 未读
+  de: Ungelesen
+  es: No leídos
+  pt-BR: Não lidos
+  ja: 未読
+  ru: Непрочитанные
+  fr: Non lus
+  ko: 읽지 않음
+mailbox.search:
+  en: "Search mail  ·  from:  to:  subject:  body:"
+  zh-TW: "搜尋郵件  ·  from:  to:  subject:  body:"
+  zh-CN: "搜索邮件  ·  from:  to:  subject:  body:"
+  de: "E-Mails durchsuchen  ·  from:  to:  subject:  body:"
+  es: "Buscar correo  ·  from:  to:  subject:  body:"
+  pt-BR: "Pesquisar e-mails  ·  from:  to:  subject:  body:"
+  ja: "メールを検索  ·  from:  to:  subject:  body:"
+  ru: "Поиск почты  ·  from:  to:  subject:  body:"
+  fr: "Rechercher  ·  from:  to:  subject:  body:"
+  ko: "메일 검색  ·  from:  to:  subject:  body:"
+mailbox.preview:
+  en: Recent matches
+  zh-TW: 近期相符郵件
+  zh-CN: 近期匹配邮件
+  de: Letzte Treffer
+  es: Coincidencias recientes
+  pt-BR: Resultados recentes
+  ja: 最近の一致
+  ru: Недавние совпадения
+  fr: Résultats récents
+  ko: 최근 일치 항목
+mailbox.clear_search:
+  en: Clear search
+  zh-TW: 清除搜尋
+  zh-CN: 清除搜索
+  de: Suche löschen
+  es: Borrar búsqueda
+  pt-BR: Limpar pesquisa
+  ja: 検索をクリア
+  ru: Очистить поиск
+  fr: Effacer la recherche
+  ko: 검색 지우기
+mailbox.previous:
+  en: Newer
+  zh-TW: 較新
+  zh-CN: 较新
+  de: Neuer
+  es: Más recientes
+  pt-BR: Mais recentes
+  ja: 新しい
+  ru: Новее
+  fr: Plus récents
+  ko: 최신
+mailbox.next:
+  en: Older
+  zh-TW: 較舊
+  zh-CN: 较旧
+  de: Älter
+  es: Más antiguos
+  pt-BR: Mais antigos
+  ja: 古い
+  ru: Старее
+  fr: Plus anciens
+  ko: 이전
+mailbox.star:
+  en: Star
+  zh-TW: 加上星號
+  zh-CN: 加上星标
+  de: Markieren
+  es: Destacar
+  pt-BR: Marcar com estrela
+  ja: スターを付ける
+  ru: Пометить
+  fr: Ajouter aux suivis
+  ko: 별표 표시
+mailbox.unstar:
+  en: Remove star
+  zh-TW: 移除星號
+  zh-CN: 移除星标
+  de: Markierung entfernen
+  es: Quitar destacado
+  pt-BR: Remover estrela
+  ja: スターを外す
+  ru: Снять отметку
+  fr: Retirer des suivis
+  ko: 별표 삭제
+mailbox.mark_read:
+  en: Mark as read
+  zh-TW: 標示為已讀
+  zh-CN: 标记为已读
+  de: Als gelesen markieren
+  es: Marcar como leído
+  pt-BR: Marcar como lido
+  ja: 既読にする
+  ru: Отметить как прочитанное
+  fr: Marquer comme lu
+  ko: 읽음으로 표시
+mailbox.mark_unread:
+  en: Mark as unread
+  zh-TW: 標示為未讀
+  zh-CN: 标记为未读
+  de: Als ungelesen markieren
+  es: Marcar como no leído
+  pt-BR: Marcar como não lido
+  ja: 未読にする
+  ru: Отметить как непрочитанное
+  fr: Marquer comme non lu
+  ko: 읽지 않음으로 표시
+mailbox.archive:
+  en: Archive
+  zh-TW: 封存
+  zh-CN: 归档
+  de: Archivieren
+  es: Archivar
+  pt-BR: Arquivar
+  ja: アーカイブ
+  ru: В архив
+  fr: Archiver
+  ko: 보관처리
+mailbox.move_trash:
+  en: Move to Trash
+  zh-TW: 移至垃圾桶
+  zh-CN: 移至垃圾桶
+  de: In den Papierkorb verschieben
+  es: Mover a la papelera
+  pt-BR: Mover para a lixeira
+  ja: ゴミ箱に移動
+  ru: Переместить в корзину
+  fr: Placer dans la corbeille
+  ko: 휴지통으로 이동
+mailbox.restore:
+  en: Move to Inbox
+  zh-TW: 移至收件匣
+  zh-CN: 移至收件箱
+  de: In den Posteingang verschieben
+  es: Mover a Recibidos
+  pt-BR: Mover para a caixa de entrada
+  ja: 受信トレイに移動
+  ru: Переместить во входящие
+  fr: Déplacer vers la boîte de réception
+  ko: 받은편지함으로 이동
+mailbox.reply:
+  en: Reply
+  zh-TW: 回覆
+  zh-CN: 回复
+  de: Antworten
+  es: Responder
+  pt-BR: Responder
+  ja: 返信
+  ru: Ответить
+  fr: Répondre
+  ko: 답장
+mailbox.forward:
+  en: Forward
+  zh-TW: 轉寄
+  zh-CN: 转发
+  de: Weiterleiten
+  es: Reenviar
+  pt-BR: Encaminhar
+  ja: 転送
+  ru: Переслать
+  fr: Transférer
+  ko: 전달
+mailbox.no_results:
+  en: No matching messages
+  zh-TW: 找不到相符的郵件
+  zh-CN: 没有匹配的邮件
+  de: Keine passenden Nachrichten
+  es: No hay mensajes coincidentes
+  pt-BR: Nenhuma mensagem correspondente
+  ja: 該当するメールはありません
+  ru: Подходящих писем нет
+  fr: Aucun message correspondant
+  ko: 일치하는 메일이 없습니다
+mailbox.empty:
+  en: This folder is empty
+  zh-TW: 此資料夾是空的
+  zh-CN: 此文件夹为空
+  de: Dieser Ordner ist leer
+  es: Esta carpeta está vacía
+  pt-BR: Esta pasta está vazia
+  ja: このフォルダーは空です
+  ru: Эта папка пуста
+  fr: Ce dossier est vide
+  ko: 이 폴더는 비어 있습니다
+mailbox.folder_error:
+  en: This folder is unavailable on this server.
+  zh-TW: 此伺服器上無法使用此資料夾。
+  zh-CN: 此服务器上无法使用此文件夹。
+  de: Dieser Ordner ist auf diesem Server nicht verfügbar.
+  es: Esta carpeta no está disponible en este servidor.
+  pt-BR: Esta pasta não está disponível neste servidor.
+  ja: このサーバーではこのフォルダーを利用できません。
+  ru: Эта папка недоступна на сервере.
+  fr: Ce dossier n’est pas disponible sur ce serveur.
+  ko: 이 서버에서 이 폴더를 사용할 수 없습니다.
+mailbox.update_error:
+  en: Couldn’t update the message. Refresh and try again.
+  zh-TW: 無法更新郵件。請重新整理後再試一次。
+  zh-CN: 无法更新邮件。请刷新后重试。
+  de: Nachricht konnte nicht aktualisiert werden. Aktualisieren Sie die Ansicht und versuchen Sie es erneut.
+  es: No se pudo actualizar el mensaje. Actualiza e inténtalo de nuevo.
+  pt-BR: Não foi possível atualizar a mensagem. Atualize e tente novamente.
+  ja: メールを更新できませんでした。更新してもう一度お試しください。
+  ru: Не удалось обновить письмо. Обновите список и попробуйте снова.
+  fr: Impossible de mettre à jour le message. Actualisez et réessayez.
+  ko: 메일을 업데이트할 수 없습니다. 새로고침한 후 다시 시도하세요.
+mailbox.attachment_error:
+  en: Check that your attachments are readable and within the size limit.
+  zh-TW: 請確認附件可讀取且未超過大小限制。
+  zh-CN: 请确认附件可读取且未超过大小限制。
+  de: Prüfen Sie, ob die Anhänge lesbar sind und die Größenbeschränkung einhalten.
+  es: Comprueba que los archivos adjuntos se puedan leer y no superen el límite de tamaño.
+  pt-BR: Verifique se os anexos podem ser lidos e estão dentro do limite de tamanho.
+  ja: 添付ファイルが読み取り可能で、サイズ制限内であることを確認してください。
+  ru: Убедитесь, что вложения доступны для чтения и не превышают допустимый размер.
+  fr: Vérifiez que les pièces jointes sont lisibles et respectent la taille maximale.
+  ko: 첨부 파일을 읽을 수 있고 크기 제한을 초과하지 않는지 확인하세요.
+mailbox.compose:
+  en: Compose
+  zh-TW: 撰寫郵件
+  zh-CN: 写邮件
+  de: Verfassen
+  es: Redactar
+  pt-BR: Escrever
+  ja: 作成
+  ru: Написать
+  fr: Nouveau message
+  ko: 편지쓰기
+mailbox.draft:
+  en: Resume draft
+  zh-TW: 繼續編輯草稿
+  zh-CN: 继续编辑草稿
+  de: Entwurf fortsetzen
+  es: Continuar borrador
+  pt-BR: Continuar rascunho
+  ja: 下書きを再開
+  ru: Продолжить черновик
+  fr: Reprendre le brouillon
+  ko: 임시보관 메일 이어쓰기
+mailbox.to:
+  en: To
+  zh-TW: 收件者
+  zh-CN: 收件人
+  de: An
+  es: Para
+  pt-BR: Para
+  ja: 宛先
+  ru: Кому
+  fr: À
+  ko: 받는 사람
+mailbox.copy:
+  en: Copy message
+  zh-TW: 複製郵件
+  zh-CN: 复制邮件
+  de: Nachricht kopieren
+  es: Copiar mensaje
+  pt-BR: Copiar mensagem
+  ja: メールをコピー
+  ru: Копировать письмо
+  fr: Copier le message
+  ko: 메일 복사
+mailbox.copied:
+  en: Message copied
+  zh-TW: 已複製郵件
+  zh-CN: 已复制邮件
+  de: Nachricht kopiert
+  es: Mensaje copiado
+  pt-BR: Mensagem copiada
+  ja: メールをコピーしました
+  ru: Письмо скопировано
+  fr: Message copié
+  ko: 메일을 복사했습니다
+mailbox.range:
+  en: "%{first}–%{last} of %{total}"
+  zh-TW: "%{first}–%{last} / 共 %{total} 封"
+  zh-CN: "%{first}–%{last} / 共 %{total} 封"
+  de: "%{first}–%{last} von %{total}"
+  es: "%{first}–%{last} de %{total}"
+  pt-BR: "%{first}–%{last} de %{total}"
+  ja: "%{first}–%{last} / %{total} 件"
+  ru: "%{first}–%{last} из %{total}"
+  fr: "%{first}–%{last} sur %{total}"
+  ko: "%{first}–%{last} / 총 %{total}개"
+mailbox.updating:
+  en: Updating message…
+  zh-TW: 正在更新郵件…
+  zh-CN: 正在更新邮件…
+  de: Nachricht wird aktualisiert…
+  es: Actualizando mensaje…
+  pt-BR: Atualizando mensagem…
+  ja: メールを更新中…
+  ru: Обновление письма…
+  fr: Mise à jour du message…
+  ko: 메일 업데이트 중…
+mailbox.open_search:
+  en: Search mail
+  zh-TW: 搜尋郵件
+  zh-CN: 搜索邮件
+  de: E-Mail durchsuchen
+  es: Buscar correo
+  pt-BR: Pesquisar e-mail
+  ja: メールを検索
+  ru: Искать письма
+  fr: Rechercher dans les messages
+  ko: 메일 검색
+mailbox.back:
+  en: Back to messages
+  zh-TW: 返回郵件列表
+  zh-CN: 返回邮件列表
+  de: Zurück zu den Nachrichten
+  es: Volver a los mensajes
+  pt-BR: Voltar às mensagens
+  ja: メール一覧に戻る
+  ru: Назад к письмам
+  fr: Retour aux messages
+  ko: 메일 목록으로 돌아가기
+mailbox.search_hint:
+  en: 'Use quotes for phrases or combine from:, to:, subject:, body:, is:unread and is:starred. Enter searches immediately.'
+  zh-TW: '以引號搜尋詞組，或組合 from:、to:、subject:、body:、is:unread 和 is:starred。按 Enter 立即搜尋。'
+  zh-CN: '用引号搜索短语，或组合 from:、to:、subject:、body:、is:unread 和 is:starred。按 Enter 立即搜索。'
+  de: 'Phrasen in Anführungszeichen setzen oder from:, to:, subject:, body:, is:unread und is:starred kombinieren. Eingabetaste sucht sofort.'
+  es: 'Usa comillas para frases o combina from:, to:, subject:, body:, is:unread e is:starred. Pulsa Intro para buscar de inmediato.'
+  pt-BR: 'Use aspas para frases ou combine from:, to:, subject:, body:, is:unread e is:starred. Enter pesquisa imediatamente.'
+  ja: 'フレーズを引用符で囲むか、from:、to:、subject:、body:、is:unread、is:starred を組み合わせます。Enter で今すぐ検索。'
+  ru: 'Заключите фразу в кавычки или сочетайте from:, to:, subject:, body:, is:unread и is:starred. Enter запускает поиск сразу.'
+  fr: 'Utilisez des guillemets ou combinez from:, to:, subject:, body:, is:unread et is:starred. Entrée lance la recherche immédiatement.'
+  ko: '문구에 따옴표를 쓰거나 from:, to:, subject:, body:, is:unread, is:starred를 조합하세요. Enter로 바로 검색합니다.'
+mailbox.today:
+  en: Today
+  zh-TW: 今天
+  zh-CN: 今天
+  de: Heute
+  es: Hoy
+  pt-BR: Hoje
+  ja: 今日
+  ru: Сегодня
+  fr: Aujourd’hui
+  ko: 오늘
+mailbox.yesterday:
+  en: Yesterday
+  zh-TW: 昨天
+  zh-CN: 昨天
+  de: Gestern
+  es: Ayer
+  pt-BR: Ontem
+  ja: 昨日
+  ru: Вчера
+  fr: Hier
+  ko: 어제
+mailbox.save_error:
+  en: Couldn’t save the attachment. Choose a new filename in a writable folder.
+  zh-TW: 無法儲存附件。請在可寫入的資料夾中選擇新檔名。
+  zh-CN: 无法保存附件。请在可写入的文件夹中选择新文件名。
+  de: Anhang konnte nicht gespeichert werden. Wählen Sie einen neuen Dateinamen in einem beschreibbaren Ordner.
+  es: No se pudo guardar el archivo adjunto. Elige otro nombre en una carpeta donde se pueda escribir.
+  pt-BR: Não foi possível salvar o anexo. Escolha um novo nome em uma pasta com permissão de gravação.
+  ja: 添付ファイルを保存できませんでした。書き込み可能なフォルダーで新しいファイル名を選択してください。
+  ru: Не удалось сохранить вложение. Выберите другое имя файла в папке с правом записи.
+  fr: Impossible d’enregistrer la pièce jointe. Choisissez un autre nom dans un dossier accessible en écriture.
+  ko: 첨부 파일을 저장할 수 없습니다. 쓰기 가능한 폴더에서 새 파일 이름을 선택하세요.
+mailbox.saved:
+  en: Attachment saved
+  zh-TW: 附件已儲存
+  zh-CN: 附件已保存
+  de: Anhang gespeichert
+  es: Archivo adjunto guardado
+  pt-BR: Anexo salvo
+  ja: 添付ファイルを保存しました
+  ru: Вложение сохранено
+  fr: Pièce jointe enregistrée
+  ko: 첨부 파일 저장됨
+mailbox.save_as:
+  en: Save attachment
+  zh-TW: 儲存附件
+  zh-CN: 保存附件
+  de: Anhang speichern
+  es: Guardar archivo adjunto
+  pt-BR: Salvar anexo
+  ja: 添付ファイルを保存
+  ru: Сохранить вложение
+  fr: Enregistrer la pièce jointe
+  ko: 첨부 파일 저장
+mailbox.attachments:
+  en: Attachments
+  zh-TW: 附件
+  zh-CN: 附件
+  de: Anhänge
+  es: Archivos adjuntos
+  pt-BR: Anexos
+  ja: 添付ファイル
+  ru: Вложения
+  fr: Pièces jointes
+  ko: 첨부 파일

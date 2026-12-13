@@ -10,6 +10,9 @@ Nothing unless you ask. This page lists what each choice changes and how it is u
   menu" one in your Start menu folder.
 - Passwords for SFTP and WebDAV locations go to Windows Credential Manager, and only when you tick
   "Remember".
+- Connecting an [email account](apps.md) saves its password in Windows Credential Manager.
+  Removing the account from Email deletes the saved password. Account settings and app
+  shortcuts stay local to this computer and are excluded from settings exports.
 
 ## The installer
 
@@ -67,9 +70,10 @@ Add New › Application, choose Arke, and give it Meta+E.
 
 ## Network access
 
-Arke goes online only to check GitHub for a new version (about once an hour, can be turned off in
-Settings › About and updates), to download one, and to reach the network shares, SFTP and WebDAV
-locations you open yourself.
+Arke checks GitHub for a new version about once an hour (you can turn this off in Settings ›
+About and updates), downloads updates and connects to the network locations you open.
+Email contacts your configured IMAP server when you connect an account, open or refresh the
+inbox, switch accounts or read a message. Sending a message contacts your SMTP server.
 
 If GitHub is slow or blocked where you are, Settings › About and updates › Download route sends update
 checks and downloads through a mirror (an `https://` address put in front of GitHub's) or an HTTP
@@ -82,7 +86,7 @@ only downloads signed with its own key, so a mirror or proxy can't slip in a cha
 
 Settings › About and updates › **Remove Arke from this PC**. It turns off "Open folders in Arke" and
 puts the previous folder handler back, removes the search service if you installed it (Windows asks
-for administrator approval for that part), the shortcuts, saved SFTP and WebDAV passwords, the jump
+for administrator approval for that part), the shortcuts, saved SFTP, WebDAV and email passwords, the jump
 list, `%LOCALAPPDATA%\Arke`, `%APPDATA%\Arke` (unless you tick "Keep my settings") and finally the exe
 itself, then shows what it removed.
 

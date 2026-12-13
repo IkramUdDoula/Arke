@@ -231,7 +231,10 @@ impl CredentialManager {
         use windows::core::PCWSTR;
         let target = wide(target);
         // SAFETY: target is NUL-terminated.
-        unsafe { CredDeleteW(PCWSTR(target.as_ptr()), CRED_TYPE_GENERIC, None) }.is_ok()
+        match unsafe { CredDeleteW(PCWSTR(target.as_ptr()), CRED_TYPE_GENERIC, None) } {
+            Ok(()) => true,
+            Err(error) => error.code() == windows::Win32::Foundation::ERROR_NOT_FOUND.to_hresult(),
+        }
     }
 }
 
@@ -266,31 +269,13 @@ impl SecretStore for CredentialManager {
     }
 
     fn save(&self, url: &RemoteUrl, secret: &str) {
-        use windows::Win32::Security::Credentials::{
-            CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredWriteW,
-        };
-        use windows::core::PWSTR;
         let Some(user) = &url.user else { return };
-        let mut target = wide(target_name(url));
-        let mut name = wide(user);
-        let mut blob: Vec<u8> = secret.encode_utf16().flat_map(u16::to_le_bytes).collect();
-        let credential = CREDENTIALW {
-            Type: CRED_TYPE_GENERIC,
-            TargetName: PWSTR(target.as_mut_ptr()),
-            CredentialBlobSize: u32::try_from(blob.len()).unwrap_or(0),
-            CredentialBlob: blob.as_mut_ptr(),
-            Persist: CRED_PERSIST_LOCAL_MACHINE,
-            UserName: PWSTR(name.as_mut_ptr()),
-            ..Default::default()
-        };
-        // SAFETY: the buffers credential points to are valid for the call.
-        if let Err(err) = unsafe { CredWriteW(&raw const credential, 0) } {
+        if let Err(err) = Self::write(&target_name(url), user, secret) {
             log::warn!(
                 "Credential Manager did not save credentials for {}: {err}",
                 url.host
             );
         }
-        blob.fill(0);
     }
 
     fn forget(&self, url: &RemoteUrl) {
@@ -303,6 +288,56 @@ impl SecretStore for CredentialManager {
                 "Credential Manager did not delete the credentials for {}",
                 url.host
             );
+        }
+    }
+}
+
+#[cfg(windows)]
+impl CredentialManager {
+    fn write(target: &str, user: &str, secret: &str) -> windows::core::Result<()> {
+        use windows::Win32::Security::Credentials::{
+            CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredWriteW,
+        };
+        use windows::core::PWSTR;
+        let mut target = wide(target);
+        let mut name = wide(user);
+        let mut blob: Vec<u8> = secret.encode_utf16().flat_map(u16::to_le_bytes).collect();
+        let credential = CREDENTIALW {
+            Type: CRED_TYPE_GENERIC,
+            TargetName: PWSTR(target.as_mut_ptr()),
+            CredentialBlobSize: u32::try_from(blob.len()).unwrap_or(0),
+            CredentialBlob: blob.as_mut_ptr(),
+            Persist: CRED_PERSIST_LOCAL_MACHINE,
+            UserName: PWSTR(name.as_mut_ptr()),
+            ..Default::default()
+        };
+        // SAFETY: the buffers credential points to are valid for the call.
+        let result = unsafe { CredWriteW(&raw const credential, 0) };
+        blob.fill(0);
+        result
+    }
+
+    /// Loads a mailbox password only for its original login and server pair.
+    pub fn mail_password(&self, id: &str, login: &str) -> Option<String> {
+        let (user, password) = Self::read(&format!("{TARGET_PREFIX}mail:{id}"))?;
+        (user == login).then_some(password)
+    }
+
+    /// Saves a mailbox password under Arke's uninstallable credential prefix.
+    pub fn save_mail_password(&self, id: &str, login: &str, password: &str) -> bool {
+        Self::write(&format!("{TARGET_PREFIX}mail:{id}"), login, password).is_ok()
+    }
+
+    /// Removing an account whose credential is already gone also succeeds.
+    pub fn forget_mail_password(&self, id: &str, _login: &str) -> bool {
+        use windows::Win32::Foundation::ERROR_NOT_FOUND;
+        use windows::Win32::Security::Credentials::{CRED_TYPE_GENERIC, CredDeleteW};
+        use windows::core::PCWSTR;
+        let target = wide(format!("{TARGET_PREFIX}mail:{id}"));
+        // SAFETY: target is NUL-terminated and lives for the call.
+        match unsafe { CredDeleteW(PCWSTR(target.as_ptr()), CRED_TYPE_GENERIC, None) } {
+            Ok(()) => true,
+            Err(err) => err.code() == ERROR_NOT_FOUND.to_hresult(),
         }
     }
 }

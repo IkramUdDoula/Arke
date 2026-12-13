@@ -1,0 +1,56 @@
+_version: 2
+mail_reader.html:
+  en: Formatted
+  zh-TW: 格式化
+  zh-CN: 格式化
+  de: Formatiert
+  es: Con formato
+  pt-BR: Formatado
+  ja: 書式付き
+  ru: Форматированный
+  fr: Mise en forme
+  ko: 서식
+mail_reader.plain:
+  en: Plain text
+  zh-TW: 純文字
+  zh-CN: 纯文本
+  de: Klartext
+  es: Texto sin formato
+  pt-BR: Texto simples
+  ja: プレーンテキスト
+  ru: Простой текст
+  fr: Texte brut
+  ko: 일반 텍스트
+mail_reader.images_hidden:
+  en: External images are hidden.
+  zh-TW: 已隱藏外部圖片。
+  zh-CN: 已隐藏外部图片。
+  de: Externe Bilder sind ausgeblendet.
+  es: Las imágenes externas están ocultas.
+  pt-BR: Imagens externas estão ocultas.
+  ja: 外部画像は非表示です。
+  ru: Внешние изображения скрыты.
+  fr: Les images externes sont masquées.
+  ko: 외부 이미지가 숨겨져 있습니다.
+mail_reader.load_images:
+  en: Load images
+  zh-TW: 載入圖片
+  zh-CN: 加载图片
+  de: Bilder laden
+  es: Cargar imágenes
+  pt-BR: Carregar imagens
+  ja: 画像を読み込む
+  ru: Загрузить изображения
+  fr: Charger les images
+  ko: 이미지 불러오기
+mail_reader.loading:
+  en: Preparing message…
+  zh-TW: 正在準備郵件…
+  zh-CN: 正在准备邮件…
+  de: Nachricht wird vorbereitet…
+  es: Preparando mensaje…
+  pt-BR: Preparando mensagem…
+  ja: メールを準備中…
+  ru: Подготовка сообщения…
+  fr: Préparation du message…
+  ko: 메일 준비 중…
