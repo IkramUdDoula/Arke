@@ -11,3 +11,4 @@ mail.html_unavailable:
   ru: "Предпросмотр HTML недоступен. Письмо можно прочитать в виде обычного текста."
   fr: "L’aperçu HTML est indisponible. Vous pouvez lire cet e-mail en texte brut."
   ko: "HTML 미리 보기를 사용할 수 없습니다. 이 이메일을 일반 텍스트로 읽을 수 있습니다."
+  th: "HTML preview is unavailable. You can still read this email as plain text."

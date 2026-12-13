@@ -11,6 +11,7 @@ mail_sync.storage_error:
   ru: "Не удалось получить доступ к локальному архиву почты."
   fr: "Impossible d’accéder à l’archive locale des e-mails."
   ko: "로컬 메일 보관함에 액세스할 수 없습니다."
+  th: "Couldn’t access the local mail archive."
 mail_sync.syncing:
   en: "Downloading %{folder} · %{done} of %{total}"
   zh-TW: "正在下載%{folder} · %{done} / %{total}"
@@ -22,6 +23,7 @@ mail_sync.syncing:
   ru: "Загрузка: %{folder} · %{done} из %{total}"
   fr: "Téléchargement de %{folder} · %{done} sur %{total}"
   ko: "%{folder} 다운로드 중 · %{total}개 중 %{done}개"
+  th: "Downloading %{folder} · %{done} of %{total}"
 mail_sync.ready:
   en: "Local mail is up to date"
   zh-TW: "本機郵件已是最新狀態"
@@ -33,6 +35,7 @@ mail_sync.ready:
   ru: "Локальная почта обновлена"
   fr: "Les e-mails locaux sont à jour"
   ko: "로컬 메일이 최신 상태입니다"
+  th: "Local mail is up to date"
 mail_sync.pending:
   en: "Preparing local mail…"
   zh-TW: "正在準備本機郵件…"
@@ -44,6 +47,7 @@ mail_sync.pending:
   ru: "Подготовка локальной почты…"
   fr: "Préparation des e-mails locaux…"
   ko: "로컬 메일 준비 중…"
+  th: "Preparing local mail…"
 mail_sync.failed:
   en: "Mail sync paused. It will retry automatically."
   zh-TW: "郵件同步已暫停，之後會自動重試。"
@@ -55,6 +59,7 @@ mail_sync.failed:
   ru: "Синхронизация почты приостановлена. Повторная попытка будет выполнена автоматически."
   fr: "La synchronisation des e-mails est en pause. Elle réessaiera automatiquement."
   ko: "메일 동기화가 일시 중지되었습니다. 자동으로 다시 시도합니다."
+  th: "Mail sync paused. It will retry automatically."
 mail_sync.sync_now:
   en: "Sync now"
   zh-TW: "立即同步"
@@ -66,6 +71,7 @@ mail_sync.sync_now:
   ru: "Синхронизировать"
   fr: "Synchroniser maintenant"
   ko: "지금 동기화"
+  th: "Sync now"
 mail_sync.search_results:
   en: "Search results"
   zh-TW: "搜尋結果"
@@ -77,6 +83,7 @@ mail_sync.search_results:
   ru: "Результаты поиска"
   fr: "Résultats de recherche"
   ko: "검색 결과"
+  th: "Search results"
 mail_sync.all_mail:
   en: "Searching all mail"
   zh-TW: "正在搜尋所有郵件"
@@ -88,6 +95,7 @@ mail_sync.all_mail:
   ru: "Поиск по всей почте"
   fr: "Recherche dans tous les e-mails"
   ko: "전체 메일 검색 중"
+  th: "Searching all mail"
 mail_sync.local_results:
   en: "Searching downloaded mail"
   zh-TW: "正在搜尋已下載的郵件"
@@ -99,6 +107,7 @@ mail_sync.local_results:
   ru: "Поиск по загруженной почте"
   fr: "Recherche dans les e-mails téléchargés"
   ko: "다운로드한 메일 검색 중"
+  th: "Searching downloaded mail"
 mail_sync.incomplete:
   en: "Older mail is still downloading. Search results may be incomplete while offline."
   zh-TW: "較舊的郵件仍在下載中。離線時的搜尋結果可能不完整。"
@@ -110,6 +119,7 @@ mail_sync.incomplete:
   ru: "Старые письма ещё загружаются. В автономном режиме результаты поиска могут быть неполными."
   fr: "Le téléchargement des anciens e-mails est en cours. Les résultats peuvent être incomplets hors ligne."
   ko: "이전 메일을 다운로드하고 있습니다. 오프라인에서는 검색 결과가 불완전할 수 있습니다."
+  th: "Older mail is still downloading. Search results may be incomplete while offline."
 mail_sync.remove_local:
   en: "Downloaded mail is removed when you remove an account."
   zh-TW: "移除帳號時，也會刪除已下載的郵件。"
@@ -121,3 +131,4 @@ mail_sync.remove_local:
   ru: "При удалении аккаунта загруженные письма также удаляются."
   fr: "Les e-mails téléchargés sont supprimés lorsque vous retirez un compte."
   ko: "계정을 삭제하면 다운로드한 메일도 삭제됩니다."
+  th: "Downloaded mail is removed when you remove an account."

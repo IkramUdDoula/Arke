@@ -10,6 +10,7 @@ apps.title:
   ru: "Приложения"
   fr: "Applications"
   ko: "앱"
+  th: "Apps"
 apps.email:
   en: "Email"
   zh-TW: "電子郵件"
@@ -21,6 +22,7 @@ apps.email:
   ru: "Почта"
   fr: "Courrier"
   ko: "이메일"
+  th: "Email"
 apps.add:
   en: "Add an app"
   zh-TW: "新增應用程式"
@@ -32,6 +34,7 @@ apps.add:
   ru: "Добавить приложение"
   fr: "Ajouter une application"
   ko: "앱 추가"
+  th: "Add an app"
 apps.remove:
   en: "Remove from Apps"
   zh-TW: "從應用程式移除"
@@ -43,6 +46,7 @@ apps.remove:
   ru: "Убрать из приложений"
   fr: "Retirer des applications"
   ko: "앱 목록에서 제거"
+  th: "Remove from Apps"
 apps.open_failed:
   en: "Couldn’t open this app. Check that it’s still installed."
   zh-TW: "無法開啟應用程式。請確認是否仍已安裝。"
@@ -54,6 +58,7 @@ apps.open_failed:
   ru: "Не удалось открыть приложение. Проверьте, установлено ли оно."
   fr: "Impossible d’ouvrir l’application. Vérifiez qu’elle est toujours installée."
   ko: "앱을 열 수 없습니다. 설치되어 있는지 확인하세요."
+  th: "Couldn’t open this app. Check that it’s still installed."
 apps.password_missing:
   en: "Password unavailable. Reconnect this account."
   zh-TW: "找不到密碼。請重新連線此帳號。"
@@ -65,6 +70,7 @@ apps.password_missing:
   ru: "Пароль недоступен. Подключите учётную запись заново."
   fr: "Mot de passe indisponible. Reconnectez ce compte."
   ko: "비밀번호를 사용할 수 없습니다. 계정을 다시 연결하세요."
+  th: "Password unavailable. Reconnect this account."
 apps.keyring_failed:
   en: "Couldn’t update the system password store."
   zh-TW: "無法更新系統密碼庫。"
@@ -76,6 +82,7 @@ apps.keyring_failed:
   ru: "Не удалось обновить системное хранилище паролей."
   fr: "Impossible de mettre à jour le trousseau du système."
   ko: "시스템 비밀번호 저장소를 업데이트할 수 없습니다."
+  th: "Couldn’t update the system password store."
 apps.invalid_account:
   en: "Check the email address, server names and ports."
   zh-TW: "請檢查電子郵件地址、伺服器名稱和連接埠。"
@@ -87,6 +94,7 @@ apps.invalid_account:
   ru: "Проверьте адрес, имена серверов и порты."
   fr: "Vérifiez l’adresse, les serveurs et les ports."
   ko: "이메일 주소, 서버 이름 및 포트를 확인하세요."
+  th: "Check the email address, server names and ports."
 apps.invalid_recipient:
   en: "Check the recipient addresses."
   zh-TW: "請檢查收件者地址。"
@@ -98,6 +106,7 @@ apps.invalid_recipient:
   ru: "Проверьте адреса получателей."
   fr: "Vérifiez les adresses des destinataires."
   ko: "받는 사람 주소를 확인하세요."
+  th: "Check the recipient addresses."
 apps.connect_failed:
   en: "Couldn’t establish a secure connection. Check the server and TLS settings."
   zh-TW: "無法建立安全連線。請檢查伺服器和 TLS 設定。"
@@ -109,6 +118,7 @@ apps.connect_failed:
   ru: "Нет защищённого соединения. Проверьте сервер и настройки TLS."
   fr: "Connexion sécurisée impossible. Vérifiez le serveur et TLS."
   ko: "보안 연결에 실패했습니다. 서버 및 TLS 설정을 확인하세요."
+  th: "Couldn’t establish a secure connection. Check the server and TLS settings."
 apps.auth_failed:
   en: "Sign-in failed. Check your email and password. Gmail requires an app password."
   zh-TW: "登入失敗。請檢查電子郵件和密碼。Gmail 需要應用程式密碼。"
@@ -120,6 +130,7 @@ apps.auth_failed:
   ru: "Вход не выполнен. Проверьте адрес и пароль. Gmail требует пароль приложения."
   fr: "Échec de connexion. Vérifiez l’adresse et le mot de passe. Gmail exige un mot de passe d’application."
   ko: "로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요. Gmail은 앱 비밀번호가 필요합니다."
+  th: "Sign-in failed. Check your email and password. Gmail requires an app password."
 apps.read_failed:
   en: "Couldn’t load mail. Refresh the inbox and try again."
   zh-TW: "無法載入郵件。請重新整理收件匣後再試。"
@@ -131,6 +142,7 @@ apps.read_failed:
   ru: "Не удалось загрузить почту. Обновите входящие и повторите попытку."
   fr: "Impossible de charger le courrier. Actualisez la boîte de réception et réessayez."
   ko: "메일을 불러올 수 없습니다. 받은편지함을 새로 고친 후 다시 시도하세요."
+  th: "Couldn’t load mail. Refresh the inbox and try again."
 apps.too_large:
   en: "This message is too large for Arke."
   zh-TW: "這封郵件超過 Arke 的大小限制。"
@@ -142,6 +154,7 @@ apps.too_large:
   ru: "Сообщение слишком велико для Arke."
   fr: "Ce message est trop volumineux pour Arke."
   ko: "메시지가 너무 커서 Arke에서 처리할 수 없습니다."
+  th: "This message is too large for Arke."
 apps.send_failed:
   en: "The server didn’t confirm sending. Check Sent before retrying."
   zh-TW: "伺服器未確認寄出。重試前請檢查寄件備份。"
@@ -153,3 +166,4 @@ apps.send_failed:
   ru: "Сервер не подтвердил отправку. Перед повтором проверьте отправленные."
   fr: "Envoi non confirmé. Vérifiez les messages envoyés avant de réessayer."
   ko: "서버가 전송을 확인하지 않았습니다. 재시도 전에 보낸편지함을 확인하세요."
+  th: "The server didn’t confirm sending. Check Sent before retrying."

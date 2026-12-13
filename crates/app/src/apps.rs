@@ -70,7 +70,7 @@ pub(crate) fn entries(cx: &App) -> Vec<AppEntry> {
                 apps.push(AppEntry {
                     id: AppId::External(path.clone()),
                     label: label.to_string_lossy().into_owned(),
-                    icon: Icon::FtApp,
+                    icon: Icon::ViewGrid,
                 });
             }
         }

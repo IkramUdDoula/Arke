@@ -12,6 +12,7 @@ mailbox.starred:
   ru: Помеченные
   fr: Suivis
   ko: 별표 표시
+  th: Starred
 mailbox.sent:
   en: Sent
   zh-TW: 已寄出
@@ -23,6 +24,7 @@ mailbox.sent:
   ru: Отправленные
   fr: Envoyés
   ko: 보낸편지함
+  th: Sent
 mailbox.all:
   en: All mail
   zh-TW: 所有郵件
@@ -34,6 +36,7 @@ mailbox.all:
   ru: Вся почта
   fr: Tous les messages
   ko: 전체보관함
+  th: All mail
 mailbox.trash:
   en: Trash
   zh-TW: 垃圾桶
@@ -45,6 +48,7 @@ mailbox.trash:
   ru: Корзина
   fr: Corbeille
   ko: 휴지통
+  th: Trash
 mailbox.unread:
   en: Unread
   zh-TW: 未讀
@@ -56,6 +60,7 @@ mailbox.unread:
   ru: Непрочитанные
   fr: Non lus
   ko: 읽지 않음
+  th: Unread
 mailbox.search:
   en: "Search mail  ·  from:  to:  subject:  body:"
   zh-TW: "搜尋郵件  ·  from:  to:  subject:  body:"
@@ -67,6 +72,7 @@ mailbox.search:
   ru: "Поиск почты  ·  from:  to:  subject:  body:"
   fr: "Rechercher  ·  from:  to:  subject:  body:"
   ko: "메일 검색  ·  from:  to:  subject:  body:"
+  th: "Search mail  ·  from:  to:  subject:  body:"
 mailbox.preview:
   en: Recent matches
   zh-TW: 近期相符郵件
@@ -78,6 +84,7 @@ mailbox.preview:
   ru: Недавние совпадения
   fr: Résultats récents
   ko: 최근 일치 항목
+  th: Recent matches
 mailbox.clear_search:
   en: Clear search
   zh-TW: 清除搜尋
@@ -89,6 +96,7 @@ mailbox.clear_search:
   ru: Очистить поиск
   fr: Effacer la recherche
   ko: 검색 지우기
+  th: Clear search
 mailbox.previous:
   en: Newer
   zh-TW: 較新
@@ -100,6 +108,7 @@ mailbox.previous:
   ru: Новее
   fr: Plus récents
   ko: 최신
+  th: Newer
 mailbox.next:
   en: Older
   zh-TW: 較舊
@@ -111,6 +120,7 @@ mailbox.next:
   ru: Старее
   fr: Plus anciens
   ko: 이전
+  th: Older
 mailbox.star:
   en: Star
   zh-TW: 加上星號
@@ -122,6 +132,7 @@ mailbox.star:
   ru: Пометить
   fr: Ajouter aux suivis
   ko: 별표 표시
+  th: Star
 mailbox.unstar:
   en: Remove star
   zh-TW: 移除星號
@@ -133,6 +144,7 @@ mailbox.unstar:
   ru: Снять отметку
   fr: Retirer des suivis
   ko: 별표 삭제
+  th: Remove star
 mailbox.mark_read:
   en: Mark as read
   zh-TW: 標示為已讀
@@ -144,6 +156,7 @@ mailbox.mark_read:
   ru: Отметить как прочитанное
   fr: Marquer comme lu
   ko: 읽음으로 표시
+  th: Mark as read
 mailbox.mark_unread:
   en: Mark as unread
   zh-TW: 標示為未讀
@@ -155,6 +168,7 @@ mailbox.mark_unread:
   ru: Отметить как непрочитанное
   fr: Marquer comme non lu
   ko: 읽지 않음으로 표시
+  th: Mark as unread
 mailbox.archive:
   en: Archive
   zh-TW: 封存
@@ -166,6 +180,7 @@ mailbox.archive:
   ru: В архив
   fr: Archiver
   ko: 보관처리
+  th: Archive
 mailbox.move_trash:
   en: Move to Trash
   zh-TW: 移至垃圾桶
@@ -177,6 +192,7 @@ mailbox.move_trash:
   ru: Переместить в корзину
   fr: Placer dans la corbeille
   ko: 휴지통으로 이동
+  th: Move to Trash
 mailbox.restore:
   en: Move to Inbox
   zh-TW: 移至收件匣
@@ -188,6 +204,7 @@ mailbox.restore:
   ru: Переместить во входящие
   fr: Déplacer vers la boîte de réception
   ko: 받은편지함으로 이동
+  th: Move to Inbox
 mailbox.reply:
   en: Reply
   zh-TW: 回覆
@@ -199,6 +216,7 @@ mailbox.reply:
   ru: Ответить
   fr: Répondre
   ko: 답장
+  th: Reply
 mailbox.forward:
   en: Forward
   zh-TW: 轉寄
@@ -210,6 +228,7 @@ mailbox.forward:
   ru: Переслать
   fr: Transférer
   ko: 전달
+  th: Forward
 mailbox.no_results:
   en: No matching messages
   zh-TW: 找不到相符的郵件
@@ -221,6 +240,7 @@ mailbox.no_results:
   ru: Подходящих писем нет
   fr: Aucun message correspondant
   ko: 일치하는 메일이 없습니다
+  th: No matching messages
 mailbox.empty:
   en: This folder is empty
   zh-TW: 此資料夾是空的
@@ -232,6 +252,7 @@ mailbox.empty:
   ru: Эта папка пуста
   fr: Ce dossier est vide
   ko: 이 폴더는 비어 있습니다
+  th: This folder is empty
 mailbox.folder_error:
   en: This folder is unavailable on this server.
   zh-TW: 此伺服器上無法使用此資料夾。
@@ -243,6 +264,7 @@ mailbox.folder_error:
   ru: Эта папка недоступна на сервере.
   fr: Ce dossier n’est pas disponible sur ce serveur.
   ko: 이 서버에서 이 폴더를 사용할 수 없습니다.
+  th: This folder is unavailable on this server.
 mailbox.update_error:
   en: Couldn’t update the message. Refresh and try again.
   zh-TW: 無法更新郵件。請重新整理後再試一次。
@@ -254,6 +276,7 @@ mailbox.update_error:
   ru: Не удалось обновить письмо. Обновите список и попробуйте снова.
   fr: Impossible de mettre à jour le message. Actualisez et réessayez.
   ko: 메일을 업데이트할 수 없습니다. 새로고침한 후 다시 시도하세요.
+  th: Couldn’t update the message. Refresh and try again.
 mailbox.attachment_error:
   en: Check that your attachments are readable and within the size limit.
   zh-TW: 請確認附件可讀取且未超過大小限制。
@@ -265,6 +288,7 @@ mailbox.attachment_error:
   ru: Убедитесь, что вложения доступны для чтения и не превышают допустимый размер.
   fr: Vérifiez que les pièces jointes sont lisibles et respectent la taille maximale.
   ko: 첨부 파일을 읽을 수 있고 크기 제한을 초과하지 않는지 확인하세요.
+  th: Check that your attachments are readable and within the size limit.
 mailbox.compose:
   en: Compose
   zh-TW: 撰寫郵件
@@ -276,6 +300,7 @@ mailbox.compose:
   ru: Написать
   fr: Nouveau message
   ko: 편지쓰기
+  th: Compose
 mailbox.draft:
   en: Resume draft
   zh-TW: 繼續編輯草稿
@@ -287,6 +312,7 @@ mailbox.draft:
   ru: Продолжить черновик
   fr: Reprendre le brouillon
   ko: 임시보관 메일 이어쓰기
+  th: Resume draft
 mailbox.to:
   en: To
   zh-TW: 收件者
@@ -298,6 +324,7 @@ mailbox.to:
   ru: Кому
   fr: À
   ko: 받는 사람
+  th: To
 mailbox.copy:
   en: Copy message
   zh-TW: 複製郵件
@@ -309,6 +336,7 @@ mailbox.copy:
   ru: Копировать письмо
   fr: Copier le message
   ko: 메일 복사
+  th: Copy message
 mailbox.copied:
   en: Message copied
   zh-TW: 已複製郵件
@@ -320,6 +348,7 @@ mailbox.copied:
   ru: Письмо скопировано
   fr: Message copié
   ko: 메일을 복사했습니다
+  th: Message copied
 mailbox.range:
   en: "%{first}–%{last} of %{total}"
   zh-TW: "%{first}–%{last} / 共 %{total} 封"
@@ -331,6 +360,7 @@ mailbox.range:
   ru: "%{first}–%{last} из %{total}"
   fr: "%{first}–%{last} sur %{total}"
   ko: "%{first}–%{last} / 총 %{total}개"
+  th: "%{first}–%{last} of %{total}"
 mailbox.updating:
   en: Updating message…
   zh-TW: 正在更新郵件…
@@ -342,6 +372,7 @@ mailbox.updating:
   ru: Обновление письма…
   fr: Mise à jour du message…
   ko: 메일 업데이트 중…
+  th: Updating message…
 mailbox.open_search:
   en: Search mail
   zh-TW: 搜尋郵件
@@ -353,6 +384,7 @@ mailbox.open_search:
   ru: Искать письма
   fr: Rechercher dans les messages
   ko: 메일 검색
+  th: Search mail
 mailbox.back:
   en: Back to messages
   zh-TW: 返回郵件列表
@@ -364,6 +396,7 @@ mailbox.back:
   ru: Назад к письмам
   fr: Retour aux messages
   ko: 메일 목록으로 돌아가기
+  th: Back to messages
 mailbox.search_hint:
   en: 'Use quotes for phrases or combine from:, to:, subject:, body:, is:unread and is:starred. Enter searches immediately.'
   zh-TW: '以引號搜尋詞組，或組合 from:、to:、subject:、body:、is:unread 和 is:starred。按 Enter 立即搜尋。'
@@ -375,6 +408,7 @@ mailbox.search_hint:
   ru: 'Заключите фразу в кавычки или сочетайте from:, to:, subject:, body:, is:unread и is:starred. Enter запускает поиск сразу.'
   fr: 'Utilisez des guillemets ou combinez from:, to:, subject:, body:, is:unread et is:starred. Entrée lance la recherche immédiatement.'
   ko: '문구에 따옴표를 쓰거나 from:, to:, subject:, body:, is:unread, is:starred를 조합하세요. Enter로 바로 검색합니다.'
+  th: 'Use quotes for phrases or combine from:, to:, subject:, body:, is:unread and is:starred. Enter searches immediately.'
 mailbox.today:
   en: Today
   zh-TW: 今天
@@ -386,6 +420,7 @@ mailbox.today:
   ru: Сегодня
   fr: Aujourd’hui
   ko: 오늘
+  th: Today
 mailbox.yesterday:
   en: Yesterday
   zh-TW: 昨天
@@ -397,6 +432,7 @@ mailbox.yesterday:
   ru: Вчера
   fr: Hier
   ko: 어제
+  th: Yesterday
 mailbox.save_error:
   en: Couldn’t save the attachment. Choose a new filename in a writable folder.
   zh-TW: 無法儲存附件。請在可寫入的資料夾中選擇新檔名。
@@ -408,6 +444,7 @@ mailbox.save_error:
   ru: Не удалось сохранить вложение. Выберите другое имя файла в папке с правом записи.
   fr: Impossible d’enregistrer la pièce jointe. Choisissez un autre nom dans un dossier accessible en écriture.
   ko: 첨부 파일을 저장할 수 없습니다. 쓰기 가능한 폴더에서 새 파일 이름을 선택하세요.
+  th: Couldn’t save the attachment. Choose a new filename in a writable folder.
 mailbox.saved:
   en: Attachment saved
   zh-TW: 附件已儲存
@@ -419,6 +456,7 @@ mailbox.saved:
   ru: Вложение сохранено
   fr: Pièce jointe enregistrée
   ko: 첨부 파일 저장됨
+  th: Attachment saved
 mailbox.save_as:
   en: Save attachment
   zh-TW: 儲存附件
@@ -430,6 +468,7 @@ mailbox.save_as:
   ru: Сохранить вложение
   fr: Enregistrer la pièce jointe
   ko: 첨부 파일 저장
+  th: Save attachment
 mailbox.attachments:
   en: Attachments
   zh-TW: 附件
@@ -441,3 +480,4 @@ mailbox.attachments:
   ru: Вложения
   fr: Pièces jointes
   ko: 첨부 파일
+  th: Attachments

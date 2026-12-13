@@ -10,6 +10,7 @@ mail_reader.html:
   ru: Форматированный
   fr: Mise en forme
   ko: 서식
+  th: Formatted
 mail_reader.plain:
   en: Plain text
   zh-TW: 純文字
@@ -21,6 +22,7 @@ mail_reader.plain:
   ru: Простой текст
   fr: Texte brut
   ko: 일반 텍스트
+  th: Plain text
 mail_reader.images_hidden:
   en: External images are hidden.
   zh-TW: 已隱藏外部圖片。
@@ -32,6 +34,7 @@ mail_reader.images_hidden:
   ru: Внешние изображения скрыты.
   fr: Les images externes sont masquées.
   ko: 외부 이미지가 숨겨져 있습니다.
+  th: External images are hidden.
 mail_reader.load_images:
   en: Load images
   zh-TW: 載入圖片
@@ -43,6 +46,7 @@ mail_reader.load_images:
   ru: Загрузить изображения
   fr: Charger les images
   ko: 이미지 불러오기
+  th: Load images
 mail_reader.loading:
   en: Preparing message…
   zh-TW: 正在準備郵件…
@@ -54,3 +58,4 @@ mail_reader.loading:
   ru: Подготовка сообщения…
   fr: Préparation du message…
   ko: 메일 준비 중…
+  th: Preparing message…
