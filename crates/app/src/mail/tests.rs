@@ -3,6 +3,206 @@ use gpui::{Modifiers, TestAppContext, VisualTestContext};
 use super::{Account, MailPage, Screen};
 
 #[test]
+fn opening_marks_only_unread_messages_with_loaded_content() {
+    use super::{read_for_open, service};
+    let content = || {
+        Ok(arke_mail::Content {
+            body: "Loaded".into(),
+            ..Default::default()
+        })
+    };
+    let opened = read_for_open(false, content, || panic!("already read")).unwrap();
+    assert!(opened.marked_read.is_none());
+    assert!(
+        read_for_open(
+            true,
+            || Err(service::Error::Mail(arke_mail::Error::Read)),
+            || panic!("body failed")
+        )
+        .is_err()
+    );
+    let opened = read_for_open(true, content, || {
+        Err(service::Error::Mail(arke_mail::Error::Update))
+    })
+    .unwrap();
+    assert_eq!(opened.content.body, "Loaded");
+    assert!(matches!(opened.marked_read, Some(Err(_))));
+    let opened = read_for_open(true, content, || Ok(())).unwrap();
+    assert!(matches!(opened.marked_read, Some(Ok(()))));
+}
+
+fn opened(marked_read: Option<Result<(), String>>) -> super::OpenedMessage {
+    super::OpenedMessage {
+        content: std::sync::Arc::new(arke_mail::Content {
+            body: "Newly loaded body".into(),
+            ..Default::default()
+        }),
+        document: None,
+        marked_read,
+    }
+}
+
+#[gpui::test]
+fn opening_unread_keeps_reader_and_invalidates_stale_searches(cx: &mut TestAppContext) {
+    use gpui::AppContext as _;
+    let page = cx.new(MailPage::new);
+    for search in [false, true] {
+        page.update(cx, |page, cx| {
+            show_message(page, cx);
+            page.query.unread = !search;
+            page.query.search = if search {
+                "is:unread".into()
+            } else {
+                String::new()
+            };
+            let stale = page.inbox_request;
+            page.results.cache.store(
+                &page.query,
+                &arke_mail::Listing {
+                    messages: page.messages.clone(),
+                    total: 1,
+                },
+            );
+            let account = page.active.clone().unwrap();
+            assert!(page.finish_open(
+                &account,
+                &fixture(),
+                page.read_request,
+                Ok(opened(Some(Ok(())))),
+                cx
+            ));
+            assert!(page.messages.is_empty());
+            assert_eq!(page.total, 0);
+            assert!(page.screen == Screen::Read);
+            let reader = page.reader.as_ref().unwrap();
+            assert!(!reader.summary.unread);
+            assert_eq!(reader.body.as_deref(), Some("Newly loaded body"));
+            assert!(page.results.cache.lookup(&page.query).is_none());
+            page.finish_search(
+                stale,
+                Ok(arke_mail::Listing {
+                    messages: vec![fixture()],
+                    total: 1,
+                }),
+                cx,
+            );
+            assert!(page.messages.is_empty());
+            // An authoritative refill with no matching row must keep the reader open.
+            page.accept_listing(
+                arke_mail::Listing {
+                    messages: vec![],
+                    total: 0,
+                },
+                cx,
+            );
+            assert!(!page.reader.as_ref().unwrap().summary.unread);
+        });
+    }
+}
+
+#[gpui::test]
+fn opening_failures_preserve_unread_and_successful_content(cx: &mut TestAppContext) {
+    use gpui::AppContext as _;
+    let page = cx.new(MailPage::new);
+    page.update(cx, |page, cx| {
+        show_message(page, cx);
+        let account = page.active.clone().unwrap();
+        assert!(!page.finish_open(
+            &account,
+            &fixture(),
+            page.read_request,
+            Ok(opened(Some(Err("Flag update failed".into())))),
+            cx
+        ));
+        let reader = page.reader.as_ref().unwrap();
+        assert_eq!(reader.body.as_deref(), Some("Newly loaded body"));
+        assert_eq!(reader.error.as_deref(), Some("Flag update failed"));
+        assert!(reader.summary.unread && page.messages[0].unread);
+        page.reader.as_mut().unwrap().body = None;
+        assert!(!page.finish_open(
+            &account,
+            &fixture(),
+            page.read_request,
+            Err("Body failed".into()),
+            cx
+        ));
+        let reader = page.reader.as_ref().unwrap();
+        assert!(reader.body.is_none() && reader.summary.unread);
+        assert_eq!(reader.error.as_deref(), Some("Body failed"));
+    });
+}
+
+#[gpui::test]
+fn failed_open_flag_update_renders_body_attachments_and_retry(cx: &mut TestAppContext) {
+    use gpui::{px, size};
+    let (page, cx) = cx.add_window_view(|_, cx| MailPage::new(cx));
+    cx.simulate_resize(size(px(780.), px(900.)));
+    page.update(cx, |page, cx| {
+        show_message(page, cx);
+        let account = page.active.clone().unwrap();
+        let mut result = opened(Some(Err("Flag update failed".into())));
+        std::sync::Arc::make_mut(&mut result.content)
+            .attachments
+            .push(arke_mail::Attachment {
+                name: "example.txt".into(),
+                bytes: b"attachment".to_vec(),
+            });
+        assert!(!page.finish_open(&account, &fixture(), page.read_request, Ok(result), cx));
+    });
+    cx.run_until_parked();
+    assert!(cx.debug_bounds("mail-read-error").is_some());
+    assert!(cx.debug_bounds("mail-read-retry").is_some());
+    assert!(cx.debug_bounds("mail-message-body").is_some());
+    assert!(cx.debug_bounds("mail-reader-attachments").is_some());
+    assert!(cx.debug_bounds("mail-body-loading").is_none());
+    assert!(cx.debug_bounds("mail-reader-skeleton").is_none());
+}
+
+#[gpui::test]
+fn opening_completion_scopes_body_and_flags_to_the_original_message(cx: &mut TestAppContext) {
+    use gpui::AppContext as _;
+    let page = cx.new(MailPage::new);
+    page.update(cx, |page, cx| {
+        show_message(page, cx);
+        let account = page.active.clone().unwrap();
+        let request = page.read_request;
+        page.read_request += 1;
+        page.reader.as_mut().unwrap().summary.uid += 1;
+        assert!(page.finish_open(&account, &fixture(), request, Ok(opened(Some(Ok(())))), cx));
+        assert!(!page.messages[0].unread);
+        assert_eq!(
+            page.reader.as_ref().unwrap().body.as_deref(),
+            Some("A message to read")
+        );
+        assert!(page.reader.as_ref().unwrap().summary.unread);
+        for target in [
+            super::Summary {
+                mailbox: "Sent".into(),
+                ..fixture()
+            },
+            super::Summary {
+                uid_validity: 2,
+                ..fixture()
+            },
+        ] {
+            page.messages[0].unread = true;
+            page.finish_open(&account, &target, request, Ok(opened(Some(Ok(())))), cx);
+            assert!(page.messages[0].unread);
+        }
+        let mut other_account = account.clone();
+        other_account.email = "another@example.test".into();
+        assert!(!page.finish_open(
+            &other_account,
+            &fixture(),
+            page.read_request,
+            Ok(opened(Some(Ok(())))),
+            cx
+        ));
+        assert!(page.messages[0].unread);
+    });
+}
+
+#[test]
 fn message_view_preserves_paragraphs_and_removes_control_codes() {
     assert_eq!(
         super::plain_text("one\r\n\r\ntwo\rthree\t\0\u{001b}"),

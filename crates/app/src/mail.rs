@@ -50,6 +50,30 @@ struct Reader {
     rebuilding: bool,
 }
 
+struct OpenedMessage {
+    content: Arc<arke_mail::Content>,
+    document: Option<Arc<html::HtmlDocument>>,
+    marked_read: Option<Result<(), String>>,
+}
+
+fn read_for_open(
+    unread: bool,
+    read: impl FnOnce() -> Result<arke_mail::Content, service::Error>,
+    mark_read: impl FnOnce() -> Result<(), service::Error>,
+) -> Result<OpenedMessage, service::Error> {
+    let content = read()?;
+    let document = content
+        .html
+        .as_deref()
+        .map(|html| Arc::new(html::HtmlDocument::new(html, &content.inline_images, false)));
+    let marked_read = unread.then(|| mark_read().map_err(|error| error.message()));
+    Ok(OpenedMessage {
+        content: Arc::new(content),
+        document,
+        marked_read,
+    })
+}
+
 pub(crate) struct MailPage {
     focus: FocusHandle,
     confirm_focus: FocusHandle,
@@ -252,35 +276,72 @@ impl MailPage {
         });
         self.navigate(Screen::Read, cx);
         window.focus(&self.focus, cx);
+        let original = account.clone();
+        let target = summary.clone();
         run(
             cx,
             move || {
-                let content = service::read(&account, &summary)?;
-                let document = content.html.as_deref().map(|html| {
-                    Arc::new(html::HtmlDocument::new(html, &content.inline_images, false))
-                });
-                Ok((Arc::new(content), document))
+                read_for_open(
+                    summary.unread,
+                    || service::read(&account, &summary),
+                    || service::apply(&account, &summary, arke_mail::Action::MarkRead(true)),
+                )
             },
             move |this, result, cx| {
-                if request != this.read_request {
-                    return;
+                if this.finish_open(&original, &target, request, result, cx) {
+                    sync::sync_now(&original, cx);
+                    this.refresh(cx);
                 }
-                let Some(reader) = &mut this.reader else {
-                    return;
-                };
-                match result {
-                    Ok((content, document)) => {
-                        reader.body = Some(plain_text(&content.body).into());
-                        reader.document = document;
-                        reader.content = Some(Arc::clone(&content));
-                        reader.attachments =
-                            content.attachments.iter().cloned().map(Arc::new).collect();
-                    }
-                    Err(error) => reader.error = Some(error),
-                }
-                cx.notify();
             },
         );
+    }
+
+    /// Content belongs to its reader generation; confirmed flags still apply to the
+    /// original account's matching row if the user has opened another message.
+    fn finish_open(
+        &mut self,
+        account: &Account,
+        target: &Summary,
+        request: u64,
+        result: Result<OpenedMessage, String>,
+        cx: &mut Context<Self>,
+    ) -> bool {
+        if self.active.as_ref() != Some(account) {
+            return false;
+        }
+        let confirmed = result
+            .as_ref()
+            .is_ok_and(|opened| matches!(opened.marked_read, Some(Ok(()))));
+        if confirmed {
+            self.results.stop();
+            self.inbox_request += 1;
+            self.results.cache.clear();
+            self.results.preview = false;
+            self.refreshing = false;
+            self.patch_listing_preserving_reader(target, arke_mail::Action::MarkRead(true), cx);
+        }
+        if request == self.read_request
+            && let Some(reader) = &mut self.reader
+            && mailbox::same_message(&reader.summary, target)
+        {
+            match result {
+                Ok(OpenedMessage {
+                    content,
+                    document,
+                    marked_read,
+                }) => {
+                    reader.body = Some(plain_text(&content.body).into());
+                    reader.document = document;
+                    reader.attachments =
+                        content.attachments.iter().cloned().map(Arc::new).collect();
+                    reader.content = Some(content);
+                    reader.error = marked_read.and_then(Result::err);
+                }
+                Err(error) => reader.error = Some(error),
+            }
+        }
+        cx.notify();
+        confirmed
     }
 
     fn edit_account(

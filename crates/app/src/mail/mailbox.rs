@@ -128,9 +128,32 @@ impl MailPage {
         action: Action,
         cx: &mut Context<Self>,
     ) -> bool {
+        self.patch_listing_inner(target, action, false, cx)
+    }
+
+    pub(super) fn patch_listing_preserving_reader(
+        &mut self,
+        target: &Summary,
+        action: Action,
+        cx: &mut Context<Self>,
+    ) -> bool {
+        self.patch_listing_inner(target, action, true, cx)
+    }
+
+    fn patch_listing_inner(
+        &mut self,
+        target: &Summary,
+        action: Action,
+        preserve_reader: bool,
+        cx: &mut Context<Self>,
+    ) -> bool {
         let disappears = match action {
             Action::Star(starred) => self.query.folder == Folder::Starred && !starred,
-            Action::MarkRead(read) => self.query.unread && read,
+            Action::MarkRead(read) => {
+                read && (self.query.unread
+                    || arke_mail::search_terms(&self.query.search)
+                        .contains(&arke_mail::Term::Unread(true)))
+            }
             Action::Trash | Action::Archive | Action::Restore => true,
         };
         let patch = |summary: &mut Summary| match action {
@@ -141,7 +164,7 @@ impl MailPage {
         if let Some(reader) = &mut self.reader
             && same_message(&reader.summary, target)
         {
-            if disappears {
+            if disappears && !preserve_reader {
                 self.reader = None;
                 self.read_request += 1;
                 if self.screen == Screen::Read {

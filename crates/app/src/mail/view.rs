@@ -304,7 +304,10 @@ fn status(id: &'static str, text: String) -> impl IntoElement + use<> {
 
 fn alert(id: &'static str, text: &str) -> impl IntoElement + use<> {
     let text = SharedString::from(text.to_owned());
-    error_line(text.clone()).id(id).a11y_live(Role::Alert, text)
+    error_line(text.clone())
+        .id(id)
+        .debug_selector(move || id.to_owned())
+        .a11y_live(Role::Alert, text)
 }
 
 fn empty(icon: Icon, text: String) -> Div {

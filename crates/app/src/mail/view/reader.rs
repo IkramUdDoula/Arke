@@ -139,11 +139,19 @@ impl MailPage {
                         })),
                 ),
             );
-        } else if let Some(body) = &reader.body {
+        }
+        if let Some(body) = &reader.body {
             if !reader.attachments.is_empty() {
-                let mut attachments = div().flex().flex_col().gap(theme::s_4()).child(
-                    theme::type_card_heading(div()).child(t!("mailbox.attachments").into_owned()),
-                );
+                let mut attachments = div()
+                    .id("mail-reader-attachments")
+                    .debug_selector(|| "mail-reader-attachments".to_owned())
+                    .flex()
+                    .flex_col()
+                    .gap(theme::s_4())
+                    .child(
+                        theme::type_card_heading(div())
+                            .child(t!("mailbox.attachments").into_owned()),
+                    );
                 for (ix, file) in reader.attachments.iter().enumerate() {
                     let file = Arc::clone(file);
                     attachments = attachments.child(
@@ -224,16 +232,19 @@ impl MailPage {
             } else {
                 content.child(
                     div()
+                        .id("mail-message-body")
+                        .debug_selector(|| "mail-message-body".to_owned())
                         .w_full()
                         .min_w_0()
                         .text_size(theme::fs_15())
                         .child(body.clone()),
                 )
             };
-        } else {
+        } else if reader.error.is_none() {
             content = content.child(
                 div()
                     .id("mail-body-loading")
+                    .debug_selector(|| "mail-body-loading".to_owned())
                     .a11y_announce(|| Some(t!("mail.loading_message").into_owned()))
                     .child(skeleton::reader()),
             );
